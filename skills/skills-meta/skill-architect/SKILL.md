@@ -7,7 +7,7 @@ license: MIT
 
 # Skill Architect
 
-The Skill Architect is an intellectual design phase for creating agent skills. It transforms "vague" user intents into deterministic execution patterns, producing deterministic execution patterns an LLM can run precisely.
+The Skill Architect is the design phase for creating agent skills. It turns "vague" user intents into deterministic execution patterns an LLM can run precisely.
 
 ## When to Use
 - When you have a high-level goal for a new skill but no concrete workflow.
@@ -45,8 +45,8 @@ Collect the high-level goal, target audience, and any initial sketches or "vague
 (b) **Scope declaration (mandatory, verbatim)**: the exact sentence *"File creation is in scope."* or *"File creation is out of scope."*
 
 After stating whether file creation is in scope, if file creation is out of scope ask the user a
-one-line follow-up -- "Do you want the skill to be saved to a
-SKILL file after the design is resolved?" . Record this question as a
+one-line follow-up, "Do you want the skill to be saved to a
+SKILL file after the design is resolved?" Record this question as a
 clarifying interaction. Before emitting it, append a fresh `Ixxx`
 record to the design ledger using the Ixxx record template from
 `references/decision-ledger.md`. The `Prompt` field captures the
@@ -89,14 +89,14 @@ expected position in the file and the three fields are now filled.
 Do not amend the `Prompt` field. Do not create a second `Ixxx` for the
 same interaction. Do not move the `Ixxx` in the file.
 
-A fifth element, the **value proposition**, shall be inferred by the agent from the goal and audience. The value prop is a design input that shapes the description, the When to Use scenarios, and the When Not to Use scenarios of the designed skill. The agent shall ask the user about it only if the inference is unclear or ambiguous. If the agent does ask, the question is a clarifying interaction and is recorded as an `Ixxx` per the same append/complete pattern.
+The agent infers a fifth element, the **value proposition**, from the goal and audience. The value prop is a design input that shapes the description, the When to Use scenarios, and the When Not to Use scenarios of the designed skill. The agent shall ask the user about it only if the inference is unclear or ambiguous. If the agent does ask, the question is a clarifying interaction and is recorded as an `Ixxx` per the same append/complete pattern.
 
 Once all four elements (plus the inferred value proposition) are captured, append the foundational `Dxxx` record (`D001`) to the design ledger using the goal record template from `references/decision-ledger.md` (Driver / Resolved Answer / Normalized Requirement / Constraints). Populate the fields from the collected elements. Bump the `<!-- next-d: Dxxx -->` sentinel atomically with the append. This is the foundational goal record for the design session; subsequent structural decisions in Steps 2-4 reference it.
 
-The completion criterion is: all four explicit elements are captured; the workflow advances only when the user has provided an example or a description of the desired output's shape. An anti-example (what the skill should NOT do) is not a substitute for either.
+The completion criterion is that all four explicit elements are captured. The workflow advances only when the user has provided an example or a description of the desired output's shape. An anti-example (what the skill should NOT do) is not a substitute for either.
 
 ### Step 2: Domain Analysis
-Break down the goal into logical "branches" or decision trees. Use a Mermaid diagram to visualize the branches and intended sequence when the skill has three or more branches, or any non-linear sequence. For simpler skills, prose decomposition is sufficient. Map the prerequisites and the intended end state. Determine what "success" looks like for this skill.
+Break down the goal into logical "branches" or decision trees. Use a Mermaid diagram to visualize the branches and intended sequence when the skill has three or more branches, or any non-linear sequence. For simpler skills, prose decomposition is sufficient. Map the prerequisites and the intended end state. Define the skill's success condition.
 
 Each structural branch decision in Step 2 (e.g., "this skill has
 three branches", "the prerequisite is X", "success is the agent
@@ -119,9 +119,9 @@ For each branch identified in Step 2, translate the intent into a deterministic 
 3. **Iterative Resolution**: Resolve one intent/branch per turn to maintain precision and avoid batching errors.
 
 ### Step 4: Compliance Mapping
-Before performing compliance checks, load `references/skill-standards.md` to obtain the authoritative standards target.
+Before performing compliance checks, load `references/skill-standards.md` for the standards to check against.
 
-Each compliance-mapping decision (which always-present sections to include, which conditional sections to include, what character limits to enforce, what value-proposition wording to weave in) is recorded as a `Dxxx` record in the design ledger using the Dxxx record template from `references/decision-ledger.md`. Bump the `<!-- next-d: Dxxx -->` sentinel atomically with each append. If the agent asks the user a clarifying question during compliance mapping (e.g., "do you want an Output Mode section?"), record the question as an `Ixxx` per the same append/complete pattern as Step 1.
+Record each compliance-mapping decision (which always-present sections to include, which conditional sections to include, what character limits to enforce, what value-proposition wording to include) as a `Dxxx` record in the design ledger using the Dxxx record template from `references/decision-ledger.md`. Bump the `<!-- next-d: Dxxx -->` sentinel atomically with each append. If the agent asks the user a clarifying question during compliance mapping (e.g., "do you want an Output Mode section?"), record the question as an `Ixxx` per the same append/complete pattern as Step 1.
 
 Organize the resolved deterministic logic into the mandatory skill schema. Five sections are always present; two sections are conditional - include them only when the design needs them:
 
@@ -132,14 +132,14 @@ Organize the resolved deterministic logic into the mandatory skill schema. Five 
 - **Workflow**: Document the sequence of deterministic steps, each with a completion criterion.
 - **Validation**: Create a comprehensive validation section with checkable items, each a yes/no pass/fail condition.
 
-**Value Proposition Distribution**: Take the value prop collected in Step 1 and weave it across the three output fields - (a) the `description` frontmatter field (a concise "what & why" statement), (b) the When to Use section (scenarios where the skill is valuable), and (c) the When Not to Use section (scenarios where the skill is not). The description may approach the 500-character hard limit (per the Frontmatter character limits above) when the value prop is woven in - this is expected, not a regression.
+**Value Proposition Distribution**: Take the value prop collected in Step 1 and include it in the three output fields - (a) the `description` frontmatter field (a concise "what & why" statement), (b) the When to Use section (scenarios where the skill applies), and (c) the When Not to Use section (scenarios where it does not apply). The description may approach the 500-character hard limit (per the Frontmatter character limits above) when the value prop is included - this is expected, not a regression.
 
 **Conditional sections (include only when the trigger condition applies):**
 - **Output Mode**: Include when the design has a non-default output behaviour (i.e., the design intentionally deviates from the default of "draft in conversation, optionally save").
 - **Transitions**: Include when the design depends on a downstream tool or skill (e.g., `saving-the-skill.md`, or any other named dependency).
 
 ### Step 5: Final Review & Convergence
-Present the final markdown content for the `SKILL.md` file as a single, clean Markdown code block. Verify that the design is:
+Present the final markdown content for the `SKILL.md` file as a single Markdown code block. Verify that the design is:
 - **Deterministic**: No vague language; every step is a concrete action.
 - **Compliant**: All mandatory sections are present and formatted correctly.
 - **Aligned**: The final design accurately reflects the validated user intent.
@@ -150,7 +150,7 @@ Once the checks pass, ask the user: *"Have we reached a deterministic design?"* 
 
 After convergence, the downstream chain is:
 1. **`references/saving-the-skill.md`** - the procedure for writing the designed skill to disk (directory confirmation, name validation, license confirmation, write, optional eval stub, post-write validation).
-2. **Evaluation** - after saving, if the environment provides evaluation tooling for skills (for example a Waza Eval Suite generator), use it to generate `eval.yaml` + tasks/ + fixtures/ and run a baseline evaluation. If no such tool is available, the eval stub from the save procedure stands and this step is skipped.
+2. **Evaluation** - after saving, if the environment provides evaluation tooling for skills (for example a Waza Eval Suite generator), use it to generate `eval.yaml`, `tasks/`, and `fixtures/` and run a baseline evaluation. If no such tool is available, the eval stub from the save procedure stands and this step is skipped.
 
 This is the default chain. The user may override per environment.
 

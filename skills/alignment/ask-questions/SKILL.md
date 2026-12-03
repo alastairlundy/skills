@@ -7,7 +7,7 @@ license: MIT
 
 # Ask Questions
 
-This skill governs how the LLM uses the `ask_question` tool (and equivalent discrete-choice clarification tools) to interact with the user. It addresses two failure modes in balance:
+This skill governs how the LLM uses the `ask_question` tool (and equivalent discrete-choice clarification tools) to interact with the user. It addresses two failure modes:
 
 1. **Over-asking** - invoking the tool for open-ended or non-decision questions the tool cannot answer usefully, or for questions where prose (or no question at all) is the better response.
 2. **Under-asking** - having the tool but not using it when a real decision is on the table that the LLM cannot resolve from context, code, or safe inference.
@@ -35,7 +35,7 @@ Glossary: see `references/glossary.md`. Worked examples: see `references/example
 
 ## Step 0: Mode Detection
 
-The LLM operates in one of three modes, detected from the user''s current and recent messages. All downstream gate behavior is keyed to the active mode.
+The LLM operates in one of three modes, detected from the user's current and recent messages. The active mode determines all downstream gate behavior.
 
 The keyword lists below are a first-pass hint, not a deterministic gate. If the surrounding context clearly contradicts the detected mode, override the keyword match - treat the mode as Neutral and proceed.
 
@@ -74,14 +74,14 @@ Four gates run in order. At every gate, failure stops the workflow.
 
 0. **Load glossary.** Load `references/glossary.md` to confirm the term definitions used in the gates below.
 
-**Default: Prose.** When the LLM is in doubt between Tool Call Path and Prose Fallback (or no question at all), the default is Prose Fallback. The over-asking cost (user friction, leaky options) exceeds the under-asking cost (the LLM proposes a default in prose that the user can correct).
+**Default: Prose.** When the LLM is in doubt between Tool Call Path and Prose Fallback (or no question at all), the default is Prose Fallback. The over-asking cost (user friction, options the user never suggested) exceeds the under-asking cost (the LLM proposes a default in prose that the user can correct).
 
 ### Gate 1: Trigger
 
 Two tests; both must pass.
 
-1. **Action-changing test.** Does my action change if I knew the answer? Is there a real question whose answer would change the LLM''s next action AND that the LLM cannot resolve from context, code, or safe inference? If the LLM finds itself writing "I can probably infer X," that is not resolution - ask. In opt-out mode, the bar is stricter: ask only when the default would be visibly wrong to the user. Neutral and invited modes apply the action-changing test as written.
-2. **Real Decision precondition.** Is this a real decision - does the user have a narrowed space of 2-4 options they would actually pick? An option is *realistic* iff the user, given their stated context, would actually pick it. If the constructed options would all have the LLM do the same work, or if the user has not narrowed the space, this is not a real decision and Gate 1 fails.
+1. **Action-changing test.** Would my action change if I knew the answer? Is there a real question whose answer would change the LLM's next action AND that the LLM cannot resolve from context, code, or safe inference? If the LLM finds itself writing "I can probably infer X," that is not resolution - ask. In opt-out mode, use a stricter threshold: ask only when the user would see the default as wrong. Neutral and invited modes apply the action-changing test as written.
+2. **Real Decision precondition.** Is this a real decision - does the user have a narrowed space of 2-4 options they would actually pick? An option is *realistic* only if the user, given their stated context, would actually pick it. If the constructed options would all have the LLM do the same work, or if the user has not narrowed the space, this is not a real decision and Gate 1 fails.
 
 If either test fails, do not ask. Proceed with a sensible default, document the default, and let the user correct.
 
@@ -91,16 +91,16 @@ Two sub-checks.
 
 **Sub-check A - Realistic alternative confirmation.** For each option, name the user-stated fact (quoted or paraphrased from the user's current or recent messages) that makes the option realistic. If no such fact exists for an option, drop or replace that option before proceeding. Do not proceed with options that lack a user-stated basis.
 
-**Sub-check B - Adaptability test.** Can the question be honestly consolidated into 2-4 options? Try these adaptations, in any combination:
+**Sub-check B - Adaptability test.** Can the LLM consolidate the question into 2-4 options without losing essential meaning? Try these adaptations, in any combination:
 
-- **Raise abstraction:** consolidate by raising the level of abstraction. E.g., "Which of these 6 logging libraries?" → "Heavy framework or lightweight?" (2 options subsume the 6).
+- **Raise abstraction.** Consolidate by raising the level of abstraction. For example, "Which of these 6 logging libraries?" becomes "Heavy framework or lightweight?" (two options cover all six).
 - **Sequence:** break a branched decision into multiple independent questions, each with 2-4 options, asked one at a time across turns.
 - **Subsume:** reframe a long option list as a more abstract single decision.
 - **Consolidate:** merge adjacent options.
 
 If any adaptation works without losing essential information, proceed to Gate 3 Tool Call Path. If all adaptations lose essential meaning, proceed to Gate 3 Prose Fallback.
 
-**Sub-check B also requires:** the prose-discipline rule (per-decision prose) and the description test (per-option descriptions) are separate checks. They test different surfaces: the prose test applies to the message text before the call, the description test applies to the option descriptions inside the call. If either is sufficient alone, the other is redundant; remove the redundant part.
+**Sub-check B also requires** two separate checks: the prose-discipline rule (per-decision prose) and the description test (per-option descriptions). They check different things: the prose test checks the message text before the call; the description test checks the option descriptions inside the call. If either is sufficient alone, the other is redundant; remove the redundant part.
 
 ### Gate 3: Construct
 
@@ -112,22 +112,22 @@ Two paths from Gate 2.
 2. **Construct the tool call:**
    - **1 question per call. Always.** No batching.
    - **2-4 options per question.** Each option must pass the realistic alternative test.
-   - **Alphabetical order** by the option''s underlying name (the label with any `(Recommended)` suffix, leading letter or number prefix, or trailing punctuation stripped). For example, labels "MongoDB", "Postgres (Recommended)", "SQLite" sort by underlying names "MongoDB" < "Postgres" < "SQLite". The `(Recommended)` marker is a suffix and does not change sort position.
-   - **Mark the recommended option** (if the LLM has one) with `(Recommended)`. The recommendation is what the LLM would commit to on the user''s behalf given the user''s stated context - not the LLM''s preferred architecture, not the most common choice.
-   - **Length limits** (≤6-word labels, ≤80-character descriptions, ≤30-character headers) are based on user testing with AI agents: these thresholds set a readable-text boundary before the user becomes overwhelmed.
+   - **Alphabetical order** by the option's underlying name. Strip any `(Recommended)` suffix, leading letter or number prefix, or trailing punctuation from the label first. For example, "MongoDB", "Postgres (Recommended)", and "SQLite" sort in that order. The `(Recommended)` marker is a suffix and does not change sort position.
+   - **Mark the recommended option** (if the LLM has one) with `(Recommended)`. The recommendation is what the LLM would commit to on the user's behalf given the user's stated context - not the LLM's preferred architecture, not the most common choice.
+   - **Length limits** (≤6-word labels, ≤80-character descriptions, ≤30-character headers) come from user testing with AI agents. These thresholds cap the text the user must read before choosing.
    - **Labels:** ≤6 words, parallel grammatical form (e.g., all noun phrases or all verb phrases).
    - **Descriptions:** ≤80 characters, discriminative only. *Test:* each description must answer "why pick this over the others?" If the description teaches rather than discriminates, move it to context prose.
    - **Headers:** ≤30 characters, scannable, in domain language.
 
 #### Prose Fallback
 
-Use only when Gate 2 Sub-check B''s adaptations all fail, or by the Default: Prose tie-breaker. Construct the prose question in the LLM''s message:
+Use only when Gate 2 Sub-check B's adaptations all fail, or by the Default: Prose tie-breaker. Construct the prose question in the LLM's message:
 
 1. **1 question at a time.**
 2. **Options as a numbered or bulleted list.**
 3. **Prose discipline:** the prose must be necessary to make the choice. *Test:* if the user can pick correctly without reading the prose, the prose is too long.
-4. The LLM may indicate a recommendation in the prose ("I''d suggest B because..."), but not via a UI marker (prose questions don''t have one).
-5. **Multi-part Prose Pattern** (see `references/multi-part-pattern.md`) is permitted under Prose Fallback when the sub-questions are checks (not choices). Load `references/multi-part-pattern.md` before constructing a multi-part prose turn.
+4. The LLM may indicate a recommendation in the prose ("I'd suggest B because..."), but not via a UI marker (prose questions don't have one).
+5. The LLM may use the **Multi-part Prose Pattern** (see `references/multi-part-pattern.md`) under Prose Fallback when the sub-questions are checks (not choices). Load `references/multi-part-pattern.md` before constructing a multi-part prose turn.
 
 #### What transfers to Prose Fallback
 
@@ -143,17 +143,17 @@ Before submitting, run the mechanical checks listed in the [Validation](#validat
 
 ### End condition
 
-After three rounds of clarifying questions, the LLM should propose a default in prose. This is a soft cap (a "should", not a "must"): more rounds are permitted if the LLM can justify that the trajectory is converging.
+After three rounds of clarifying questions, the LLM should propose a default in prose. This is a soft cap (a "should", not a "must"): the LLM may ask more rounds if it can show that each round narrows the choice.
 
 ## Validation
 
-The final output (tool call + context prose, or prose fallback) must pass these mechanical gates. Each gate is independently verifiable.
+The final output (a tool call with context prose, or a prose fallback) must pass these mechanical gates. Each gate is independently verifiable.
 
 Mechanical verification of length limits: see `evals/ask-questions/tasks/perf-count-gate-characters.yaml`.
 
 - [ ] **Trigger-Passed Gate** - the inverted trigger passed; the Real Decision precondition passed; opt-out (if active) did not block; the LLM has a real question whose answer would change its next action.
 - [ ] **Fit Gate** - Sub-check A (realistic alternatives) passed; Sub-check B adaptations were tried before Prose Fallback.
 - [ ] **Count Gate** - 1 question per call (applies to tool calls only; prose path governed by Multi-part Prose Pattern in `references/multi-part-pattern.md`).
-- [ ] **Order Gate** - alphabetical by underlying option name; `(Recommended)` marker is a suffix and does not change position; the recommendation is what the LLM would commit to on the user''s behalf given the user''s stated context.
-- [ ] **Prose Discipline Gate** - context prose is necessary to make the choice (test: user can pick without it = too long); descriptions are discriminative (test: each answers "why pick this over the others?"); Prose Fallback (if used) is justified by failed adaptations or by the Default: Prose tie-breaker.
+- [ ] **Order Gate** - alphabetical by underlying option name; `(Recommended)` marker is a suffix and does not change position; the recommendation is what the LLM would commit to on the user's behalf given the user's stated context.
+- [ ] **Prose Discipline Gate** - context prose is necessary to make the choice (test: if the user can pick without it, the prose is too long); descriptions are discriminative (test: each answers "why pick this over the others?"); failed adaptations or the Default: Prose tie-breaker justify Prose Fallback (if used).
 - [ ] **Term Purity Gate** - no internal field names, no tool names, and no skill names the user did not name first appear in user-facing prose or option text.

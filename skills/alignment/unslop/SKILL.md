@@ -15,7 +15,7 @@ in `cursor/plugins` (pstack plugin), © 2026 Lauren Tan, MIT License.
 ## When to Use
 
 - The user explicitly invokes the skill: `/unslop`, "unslop this", "unslop the PR description", "de-slop the changelog".
-- The user names the skill and a text target in one message: that invocation is the trigger.
+- The user names the skill and a text target in one message. That invocation is the trigger.
 
 ## When Not to Use
 - Substantive rewrites that change meaning, add missing facts, or restructure arguments. Fix the content first, then invoke this skill on the result.

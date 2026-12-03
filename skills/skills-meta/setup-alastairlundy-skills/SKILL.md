@@ -12,14 +12,14 @@ license: MIT
 
 # Setup Alastairlundy Skills
 
-Scaffolds the per-repo configuration that the alastairlundy AI-agent skill family assumes. Produces three `docs/agents/*.md` files plus an in-place `## Agent skills` block in the host repo's `AGENTS.md` (or `CLAUDE.md`).
+Sets up the per-repo configuration that the alastairlundy AI-agent skill family assumes. Produces three `docs/agents/*.md` files plus an in-place `## Agent skills` block in the host repo's `AGENTS.md` (or `CLAUDE.md`).
 
 ## When to Use
 
 - When the user wants to set up a new host repository to use the alastairlundy AI-agent skill family.
-- When the user wants to switch the host repository's issue tracker (e.g., GitHub → Gitea, GitLab → Local Markdown, or any host → Other non git workflow).
+- When the user wants to switch the host repository's issue tracker (e.g., from GitHub to Gitea, from GitLab to Local Markdown, or from any host to Other non git workflow).
 - When the user wants to re-run setup after a config change (new triage labels, new domain layout, or a new host).
-- When the user must pick between issue-tracker variants, Git Host sub-options, domain layout (single- vs multi-context), or label-mapping overrides, invoke the `ask-questions` skill to surface the choice before proceeding.
+- When the user must pick among issue-tracker variants, Git Host sub-options, domain layout (single-context or multi-context), or label-mapping overrides, invoke the `ask-questions` skill to present the choice before proceeding.
 
 ## When Not to Use
 
@@ -28,8 +28,8 @@ Scaffolds the per-repo configuration that the alastairlundy AI-agent skill famil
 ## Output Mode
 
 - Default behaviour is **file-writing**: the skill writes three `docs/agents/*.md` files and updates the `## Agent skills` block in the host repo's `AGENTS.md` (or `CLAUDE.md` if `AGENTS.md` does not exist).
-- The Confirm step (Step 5) is the **per-file opt-out**: the user can decline any individual file before it is written.
-- No top-level dry-run flag, no preview mode. The Confirm step is the only safety net.
+- The Confirm step (Step 5) lets the user decline any individual file before it is written.
+- No top-level dry-run flag, no preview mode. The Confirm step is the only chance to decline a file.
 - The skill does not overwrite user edits to sections of `AGENTS.md` / `CLAUDE.md` that are outside the `## Agent skills` block.
 
 ## Workflow
@@ -45,7 +45,7 @@ Run `git status` and `git log --oneline -10` in the host repo to confirm a clean
 - `docs/agents/` - does this skill's prior output already exist?
 - `.scratch/` - sign that a local-markdown issue tracker convention is already in use.
 
-Completion criterion: a clean working tree is reported, and the presence/absence of `AGENTS.md`, `CLAUDE.md`, the `## Agent skills` block, and the prior `docs/agents/*.md` outputs is recorded.
+Completion criterion: report whether the working tree is clean, and record which of `AGENTS.md`, `CLAUDE.md`, the `## Agent skills` block, and the prior `docs/agents/*.md` outputs exist.
 
 ### Step 2: Present issue tracker (with PR follow-up)
 
@@ -57,7 +57,7 @@ Invoke the `ask-questions` skill to present three top-level variants:
 
 Sub-rules for the **Git Host** pick:
 
-- Ask a follow-up to pick the exact host from {GitHub, GitLab, Gitea, Codeberg} or specify a user-defined host. If the user names a Forgejo-based host (self-hosted Codeberg, self-hosted Forgejo, a non-profit Forgejo instance), resolve to the **Forgejo** seed template - `issue-tracker-forgejo.md` is the shared file for Codeberg and all Forgejo-based hosts (Codeberg is a Forgejo instance, so the API and seed content are identical).
+- Ask a follow-up to pick the exact host from GitHub, GitLab, Gitea, or Codeberg, or to specify a user-defined host. If the user names a Forgejo-based host (self-hosted Codeberg, self-hosted Forgejo, a non-profit Forgejo instance), resolve to the **Forgejo** seed template - `issue-tracker-forgejo.md` is the shared file for Codeberg and all Forgejo-based hosts (Codeberg is a Forgejo instance, so the API and seed content are identical).
 - After any Git Host pick, ask the PR-as-issue-surface follow-up (yes / no, default no). The answer is recorded as a one-line note in the `## Conventions` section of `docs/agents/issue-tracker.md`. Skip this question for Local Markdown and Other non git workflow.
 
 Sub-rules for the **Other non git workflow** pick:
@@ -66,7 +66,7 @@ Sub-rules for the **Other non git workflow** pick:
 
 Load the matching seed template (load triggers below), fill in the user's answers, and present the proposed `docs/agents/issue-tracker.md`.
 
-Completion criterion: a `docs/agents/issue-tracker.md` candidate is presented to the user, with the `## Conventions` and `## When a skill says` sections populated for the chosen variant, and the PR-as-issue-surface note recorded (Git Host variants only).
+Completion criterion: present a `docs/agents/issue-tracker.md` candidate to the user with the `## Conventions` and `## When a skill says` sections populated for the chosen variant and the PR-as-issue-surface note recorded (Git Host variants only).
 
 ### Step 3: Present triage labels
 
@@ -74,30 +74,30 @@ Explain the five canonical roles:
 
 - `needs-triage` - maintainer needs to evaluate
 - `needs-info` - waiting on reporter
-- `ready-for-agent` - fully specified, AFK-ready
+- `ready-for-agent` - fully specified, ready to run while the user is away
 - `ready-for-human` - needs human implementation
 - `wontfix` - will not be actioned
 
 Invoke the `ask-questions` skill to ask whether to override any role-to-label-string mapping. Load `references/triage-labels.md`, apply the user's overrides, and present the proposed `docs/agents/triage-labels.md`.
 
-Completion criterion: a `docs/agents/triage-labels.md` candidate is presented to the user, with the five-row label-mapping table (or the user's overridden mapping) populated.
+Completion criterion: present a `docs/agents/triage-labels.md` candidate to the user with the five-row label-mapping table (or the user's overridden mapping) populated.
 
 ### Step 4: Present domain docs
 
 Invoke the `ask-questions` skill to ask the user to pick the domain-docs layout:
 
-- **Single-context** - one `GLOSSARY.md` at the repo root. Most repos are this.
-- **Multi-context** - `GLOSSARY.md` (system-wide) + `GLOSSARY-MAP.md` at the root, pointing to per-context `GLOSSARY.md` files (typically a monorepo).
+- **Single-context** - one `GLOSSARY.md` at the repo root. Use this for most repos.
+- **Multi-context** - `GLOSSARY.md` (system-wide) and `GLOSSARY-MAP.md` at the root, pointing to per-context `GLOSSARY.md` files (typically a monorepo).
 
 Load `references/domain.md` and fill in the chosen layout. The consumer rules in `docs/agents/domain.md` reference `GLOSSARY.md` (and `GLOSSARY-MAP.md` for multi-context). Present the proposed `docs/agents/domain.md`.
 
-Completion criterion: a `docs/agents/domain.md` candidate is presented to the user, with the consumer rules referencing `GLOSSARY.md`.
+Completion criterion: present a `docs/agents/domain.md` candidate to the user with the consumer rules referencing `GLOSSARY.md`.
 
 ### Step 5: Confirm
 
-Present the three candidates from Steps 2-4 in a single summary table. For each file, the user accepts or declines. Declined files are not written in Step 6. The `## Agent skills` block (Step 6) is included in the summary as a fourth item with the same accept/decline treatment - if declined, only the three `docs/agents/*.md` files are written.
+Present the three candidates from Steps 2-4 in a single summary table. For each file, the user accepts or declines. The skill does not write declined files in Step 6. Include the `## Agent skills` block (Step 6) in the summary as a fourth item with the same accept/decline treatment. If the user declines it, the skill writes only the three `docs/agents/*.md` files.
 
-Completion criterion: each of the three candidates (plus the `## Agent skills` block) has an explicit accept/decline from the user; the accepted list is recorded.
+Completion criterion: each of the three candidates (plus the `## Agent skills` block) has an explicit accept/decline from the user; record the accepted list.
 
 ### Step 6: Write
 
@@ -129,18 +129,18 @@ For the `## Agent skills` block (if accepted):
 [one-line summary of layout - "single-context" or "multi-context"]. See `docs/agents/domain.md`.
 ```
 
-Completion criterion: every accepted file is written; the `## Agent skills` block is updated; `git status` shows only the expected changes; surrounding user content in `AGENTS.md` / `CLAUDE.md` is preserved.
+Completion criterion: the skill has written every accepted file and updated the `## Agent skills` block; `git status` shows only the expected changes; `AGENTS.md` / `CLAUDE.md` still contains the surrounding user content unchanged.
 
 ### Step 7: Done
 
 Report the following four components:
 
-- (a) **Confirmation** that the three `docs/agents/*.md` files were written (or skipped, per Step 5 declines) and the `## Agent skills` block was updated.
-- (b) **Skill mapping** - a small table mapping each `docs/agents/*.md` file to the skills that read it (e.g., `issue-tracker.md` ← `triage`, `domain.md` ← `technical-grilling`).
+- (a) **Confirmation** that the skill wrote the three `docs/agents/*.md` files (or skipped them, per Step 5 declines) and updated the `## Agent skills` block.
+- (b) **Skill mapping** - a small table mapping each `docs/agents/*.md` file to the skills that read it (e.g., `triage` reads `issue-tracker.md`; `technical-grilling` reads `domain.md`).
 - (c) **Edit-directly note** - "you can edit any of these files directly; the in-place update logic preserves your changes on re-run".
 - (d) **Re-run note** - "re-run this skill to switch issue trackers, update triage labels, or change the domain-docs layout".
 
-Completion criterion: the user has a complete summary of what was written, where, and what the file-to-skill mapping is.
+Completion criterion: the user has a summary of the files the skill wrote, their locations, and the file-to-skill mapping.
 
 ## Validation
 
@@ -170,4 +170,4 @@ Load each `references/*.md` file only when its load-trigger condition is met. Do
 
 ## Attribution
 
-Adapted from the `setup-matt-pocock-skills` skill in the [`mattpocock/skills`](https://github.com/mattpocock/skills) repository, licensed under MIT by Matt Pocock and Contributors. The issue-tracker, triage-labels, and domain-docs features are extended with multi-host support (Gitea, Codeberg, other Forgejo-based hosts, other Git hosts, and other non-git workflows).
+Adapted from the `setup-matt-pocock-skills` skill in the [`mattpocock/skills`](https://github.com/mattpocock/skills) repository, licensed under MIT by Matt Pocock and Contributors. The issue-tracker, triage-labels, and domain-docs features add multi-host support (Gitea, Codeberg, other Forgejo-based hosts, other Git hosts, and other non-git workflows).

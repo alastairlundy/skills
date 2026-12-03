@@ -82,7 +82,7 @@ reference files exist and are readable. Then load and read in full:
   `repo-docs` skill (its Lane 2: ADR Creation), which owns the
   authoritative ADR template (`repo-docs/references/ADR-FORMAT.md`).
 - tone-and-output.md - *eager*. Neutral tone, slop patterns, grouping nouns, pre-emit audit.
-- locked-question-format.md - *eager*. The branch heading + header +
+- locked-question-format.md - *eager*. The branch heading, header, and
   3-data-row context table.
 - options-format.md - *eager*. The 4-column table with concrete benefits and costs.
 - recommendation-format.md - *eager*. The 2-line lean block with goal plus cost.
@@ -196,7 +196,7 @@ without concept readiness" as a violation.
 (and the session intent is not `concept-only`), the skill proceeds
 **directly** into Phase 2 without re-asking the user whether to continue.
 Immediately open the first Phase 2 foundation branch (Language) using the
-branch heading + header + 3-data-row context block. Do not stop at Gate and do not wait for the user to request Phase 2 - continuation is
+branch heading, header, and 3-data-row context block. Do not stop at Gate and do not wait for the user to request Phase 2 - continuation is
 automatic.
 
 ### Phase 2: Implementation planning
@@ -206,9 +206,9 @@ Follow the implementation-planning workflow:
 1. **Foundation Establishment** (mandatory): resolve Language, Framework,
    Key Dependencies, Project Structure, Sub-projects, Project Type in
    rounds of up to 3 using the 1-turn wrapper with the branch heading
-   plus header + 3-data-row context block
-   (Decision, Goal, Scope). Optional foundational
-   preferences step.
+   plus header and 3-data-row context block
+   (Decision, Goal, Scope). A foundational
+   preferences step is optional.
 2. **Spec-Driven Technical Extraction**: load
    `references/coverage-sweep.md` and run the minimum sweep: walk
    every spec section/functional requirement (or named goal-record
@@ -264,7 +264,7 @@ section. The user decides when both artifacts are no longer needed.
 - ddd-initialization.md - eager
 - term-resolution.md - eager
 - tone-and-output.md - eager
-- locked-question-format.md - eager (branch heading + header + 3-data-row variant)
+- locked-question-format.md - eager (branch heading, header, and 3-data-row variant)
 - options-format.md - eager
 - recommendation-format.md - eager
 - decision-ledger.md - eager
@@ -334,7 +334,7 @@ transcript:
       `references/decision-ledger.md`) - no side records.
 - [ ] Every per-decision branch (`Dxxx` and `Txxx` alike) opened with
       the branch heading (`#### Dxxx/Txxx` plus one open-point sentence)
-      and the header + 3-data-row context table (Decision, Goal, Scope,
+      and the header plus the 3-data-row context table (Decision, Goal, Scope,
       with Decision first). Phase 1 uses the same 3-row table; the
       heading and Decision row WHAT context are mandatory there too.
 - [ ] Term Resolution ran as a post-pick step; glossary terms proposed

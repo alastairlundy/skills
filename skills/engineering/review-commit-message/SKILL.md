@@ -7,7 +7,7 @@ license: MIT
 
 # Review commit message
 
-This skill provides a framework for assessing the quality of git commit messages, ensuring they are clear, concise, and informative for future maintainers. It pairs with `write-commit-message`: that skill drafts, this one judges.
+This skill provides a framework for assessing whether a git commit message is clear and informative for future maintainers. It pairs with `write-commit-message`. That skill drafts; this one judges.
 
 ## When to Use
 
@@ -34,7 +34,7 @@ This skill provides a framework for assessing the quality of git commit messages
 ### Step 1: Input Validation
 
 Verify that both the **Commit Message** and the **Git Diff** are provided. 
-- If either is missing, inform the user that both are required for a meaningful evaluation and decline to provide a judgment.
+- If either is missing, tell the user that both are required to judge the message and decline to judge it.
 
 ### Step 2: Quantitative Analysis
 
@@ -48,9 +48,9 @@ Assess the content based on the following criteria:
 - **Clarity**: Is the message unambiguous and clear?
 - **Cleanliness**: Is it free from inappropriate or irrelevant content?
 - **Accessibility**: Is the summary light on jargon?
-- **Intent**: Does it focus on "what" and "why" (rather than just "how") to ensure future readability?
+- **Intent**: Does it focus on "what" and "why" rather than just "how", so future readers understand the change?
 
-When the repo or the message uses Conventional Commits format, additionally verify the prefix against `write-commit-message`'s Step 2 rules (valid type, imperative description, no trailing period, `!` or `BREAKING CHANGE:` for breaking changes).
+When the repo or the message uses Conventional Commits format, also verify the prefix against `write-commit-message`'s Step 2 rules (valid type, imperative description, no trailing period, `!` or `BREAKING CHANGE:` for breaking changes).
 
 ### Step 4: Assessment and Correction
 
@@ -78,7 +78,7 @@ If the user specifically asks for a "detailed critique" or "how to improve", pro
 - [ ] Subject line length is verified (< 50 chars).
 - [ ] Body length is verified (< 1000 chars).
 - [ ] Evaluation covers both "what" and "why".
-- [ ] Conventional-format messages (when present) were additionally checked against the Step 3 prefix rules.
+- [ ] Conventional-format messages (when present) were also checked against the Step 3 prefix rules.
 - [ ] Spelling/grammar corrections are provided if necessary.
 
 ## Common Pitfalls

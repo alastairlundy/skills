@@ -60,13 +60,13 @@ Probes:
 Filter and rank:
 
 1. Keep candidates where at least one probe fired and the deletion test answers "complexity concentrates here".
-2. Rank by churn: candidates inside the Step 1 hot spots outrank the rest.
-3. Fewer than 3 candidates: widen the scope one directory level and re-run. More than 7: keep the top 7.
+2. Rank by churn. Candidates inside the Step 1 hot spots outrank the rest.
+3. If fewer than 3 candidates, widen the scope one directory level and re-run. If more than 7, keep the top 7.
 
 ### Step 4 - Screen against settled decisions
 
-1. Compare each candidate against the ADRs from Step 2. An ADR that settles the question drops the candidate, unless Step 3 evidence shows the friction the ADR was written against has recurred; keep such a candidate with a "contradicts ADR-NNNN" callout.
-2. Compare each candidate against the Step 2 ledger rejections. A candidate a `Dxxx`/`Txxx` record already rejected is dropped, cited in the form `filename#Dxxx`. Revive it only when the user explicitly asks to re-open that decision.
+1. Compare each candidate against the ADRs from Step 2. An ADR that settles the question drops the candidate. Keep the candidate when Step 3 evidence shows the friction the ADR was written against has recurred, and mark it with a "contradicts ADR-NNNN" callout.
+2. Compare each candidate against the Step 2 ledger rejections. Drop a candidate that a `Dxxx`/`Txxx` record already rejected, citing it as `filename#Dxxx`. Revive it only when the user explicitly asks to re-open that decision.
 3. Collect the dropped candidates with their ADR or ledger references for the report's not-proposed footer.
 
 ### Step 5 - Write and present the report
@@ -80,15 +80,15 @@ Filter and rank:
 ### Step 6 - Grill the chosen candidate
 
 1. Invoke the `technical-grilling` skill on the picked candidate: constraints, dependencies, the shape of the consolidated module, what sits behind the interface, which tests survive.
-2. Keep the domain model current as decisions crystallize:
-   - A concept named that `GLOSSARY.md` lacks: add the term. Create `GLOSSARY.md` when the repo has none.
-   - A fuzzy term sharpened in conversation: update `GLOSSARY.md` in place.
-   - The user rejects a candidate for a load-bearing reason: make sure `technical-grilling` records the rejection in its Decision Ledger (`docs/decisions/DECISIONS-<repo>-<slug>.md`, created lazily). Step 4 of future surveys screens candidates against that record. A rejection never earns an ADR. An ADR records a cross-cutting architecture decision that meets `technical-grilling`'s criteria, and that skill owns the offer.
-   - The user wants alternative interfaces for the consolidated module: run the design-it-twice pattern in `references/design-vocabulary.md`.
+2. Keep the domain model current as the user makes decisions:
+   - If `GLOSSARY.md` lacks a named concept, add the term. Create `GLOSSARY.md` when the repo has none.
+   - If the user sharpens a fuzzy term in conversation, update `GLOSSARY.md` in place.
+   - If the user rejects a candidate for a load-bearing reason, make sure `technical-grilling` records the rejection in its Decision Ledger (`docs/decisions/DECISIONS-<repo>-<slug>.md`, created lazily). Step 4 of future surveys screens candidates against that record. A rejection never earns an ADR. An ADR records a cross-cutting architecture decision that meets `technical-grilling`'s criteria, and that skill owns the offer.
+   - If the user wants alternative interfaces for the consolidated module, run the design-it-twice pattern in `references/design-vocabulary.md`.
 
 ## Output Mode
 
-The default artifact is one self-contained HTML file in the OS temp directory plus its absolute path in the conversation; the in-conversation summary is a 3-5 line pointer list of candidates, not a prose dump. Steps 1-5 write nothing into the repo. Writes to `GLOSSARY.md` and `docs/decisions/` happen only in Step 6, each with the user's agreement in the moment. ADR writes follow `technical-grilling`'s own criteria.
+The default artifact is one self-contained HTML file in the OS temp directory plus its absolute path in the conversation. The in-conversation summary is a 3-5 line pointer list of candidates, not a prose dump. Steps 1-5 write nothing into the repo. Writes to `GLOSSARY.md` and `docs/decisions/` happen only in Step 6, each with the user's agreement in the moment. ADR writes follow `technical-grilling`'s own criteria.
 
 ## Validation
 

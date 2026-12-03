@@ -2,7 +2,7 @@
 name: repo-docs
 description: >-
   Maintains repository documentation consistency and reduces architectural drift. 
-  Acts as the single source of truth for project documentation formats, providing 
+  Is the single source of truth for project documentation formats, providing 
   deterministic workflows for managing the project GLOSSARY.md, creating 
   sequential Architecture Decision Records (ADRs), and auditing general repo 
   documentation against the current codebase state.
@@ -13,10 +13,10 @@ license: MIT
 
 ## When to Use
 - When you need to add or update a term in `GLOSSARY.md`.
-- When a technical decision is made that has long-term architectural impact and requires an ADR.
+- When you make a technical decision that has long-term architectural impact and requires an ADR.
 - When you identify that existing repository documentation (READMEs, guides) contradicts the current codebase implementation.
-- When you are tasked with general cleanup of repository-level documentation to ensure it remains "useful and up to date."
-- When you need to determine if a new technical term should be formalized in the project's ubiquitous language.
+- When you need to do general cleanup of repository-level documentation to ensure it remains "useful and up to date."
+- When you need to decide whether the project should formalize a new technical term in its ubiquitous language.
 
 ## When Not to Use
 - For trivial typo fixes or cosmetic changes to documentation that do not affect technical meaning or project-wide consistency.
@@ -67,4 +67,4 @@ license: MIT
 - [ ] **Consistency**: Does the new GLOSSARY entry avoid introducing synonyms or contradictions?
 - [ ] **Ordering**: Is `GLOSSARY.md` still strictly alphabetical?
 - [ ] **Sequentiality**: Does the new ADR have the correct sequential ID and a corresponding index entry?
-- [ ] **Accuracy**: Does the updated general documentation accurately reflect the current codebase state?
+- [ ] **Accuracy**: Does the updated general documentation match the current codebase state?

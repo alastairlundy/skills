@@ -28,7 +28,7 @@ In one parallel pass, attempt to read each of these top-level paths. Skip silent
 - CI: `.github/workflows/*.yml`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `.circleci/config.yml`
 
 Derive a project profile:
-- `ecosystem`: `dotnet` | `node` | `python` | `rust` | `go` | `ruby` | `dart` | `container` | `mixed` | `none` - pick from the manifest present; `mixed` if two or more clearly present.
+- `ecosystem`: `dotnet` | `node` | `python` | `rust` | `go` | `ruby` | `dart` | `container` | `mixed` | `none` - pick from the manifest present; `mixed` if manifests for two or more ecosystems are present.
 - `type`: `library` | `application` | `cli` | `web` | `mobile` | `desktop` | `unknown` - use these heuristics:
   - `library`: manifest has packaging config AND no entry-point file at root (`Program.cs`, `main.go`, `app.py`, `index.js`, `lib.rs`, etc.).
   - `application`: entry-point file at root OR a `Dockerfile` exists.

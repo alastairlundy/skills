@@ -7,7 +7,7 @@ license: MIT
 
 # Write commit message
 
-The goal of this skill is to produce git commit messages that provide lasting value to future readers by clearly articulating both the "what" and the "why" of a change. The message may be plain (non-conventional) or Conventional Commits format; Step 2 selects the format before any drafting begins.
+This skill produces git commit messages that explain both the "what" and the "why" of a change to future readers. The message may be plain (non-conventional) or Conventional Commits format; Step 2 selects the format before any drafting begins.
 
 ## When to Use
 
@@ -104,7 +104,7 @@ Refs: #482`
 - [ ] Breaking changes are marked with `!` and/or a `BREAKING CHANGE:` footer (conventional output only).
 - [ ] The body explains the reasoning ("why") behind the change.
 - [ ] The body is 1000 characters or fewer.
-- [ ] The language is clear, unambiguous, and articulated for a reader six months from now.
+- [ ] The language is clear to a reader six months from now.
 - [ ] There is a blank line between the subject and the body.
 
 ## Common Pitfalls

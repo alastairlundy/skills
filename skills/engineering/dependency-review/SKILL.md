@@ -85,7 +85,7 @@ For each dependency, identify recent major-version bumps and review their change
 
 ### Step 7 - Report [judgement]
 
-Compose the final report per the output-form rules in the Guide: default to in-conversation prose with a concise summary at the top; write to a file (and print a pointer with path + finding count) when requested or when the report exceeds ~1000 words / ~15 findings; list the evidence consulted per finding; use each category's own report structure (Category 1 sub-criteria + tier, Category 2 tier only, Category 3 tier only with rationale, Category 4 text only).
+Compose the final report per the output-form rules in the Guide: default to in-conversation prose with a concise summary at the top; write to a file (and print a pointer with the path and finding count) when requested or when the report exceeds about 1,000 words or 15 findings; list the evidence consulted per finding; use each category's own report structure (Category 1 sub-criteria and tier, Category 2 tier only, Category 3 tier only with rationale, Category 4 text only).
 
 ## Validation
 

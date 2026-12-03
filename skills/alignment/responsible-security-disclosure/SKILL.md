@@ -60,7 +60,7 @@ Work through these steps in order. Track progress with the checklist.
 - [ ] Step 3: Execute the branch rules
 - [ ] Step 4: Relax, hold, or publish
 
-### Step 1 — Disclosure-state gate
+### Step 1 - Disclosure-state gate
 
 1. Collect the user's stated status for the vulnerability (for example, "the CVE is already public").
 2. Verify independently, in order. Classify as PUBLICLY DISCLOSED if any check passes:
@@ -73,26 +73,26 @@ Work through these steps in order. Track progress with the checklist.
 
 Completion signal: the classification line exists (PUBLICLY DISCLOSED or EMBARGOED, plus its justification).
 
-### Step 2 — Route to the work branch
+### Step 2 - Route to the work branch
 
 Classify the request into exactly one branch and name it:
 
-- **Branch 1 — Fix work**: commit messages, PR descriptions, code comments.
-- **Branch 2 — Product-facing text**: changelog, README, docs, UI strings.
-- **Branch 3 — Private fork usage**: develop or show a fix outside the public repo.
-- **Branch 4 — Draft advisory**: the disclosure vehicle.
-- **Branch 5 — Public-repo fix port**: implement or port a fix in the public repo.
-- **Branch R — Refusal**: fires from any branch when over-disclosure is requested.
+- **Branch 1 - Fix work**: commit messages, PR descriptions, code comments.
+- **Branch 2 - Product-facing text**: changelog, README, docs, UI strings.
+- **Branch 3 - Private fork usage**: develop or show a fix outside the public repo.
+- **Branch 4 - Draft advisory**: the disclosure vehicle.
+- **Branch 5 - Public-repo fix port**: implement or port a fix in the public repo.
+- **Branch R - Refusal**: fires from any branch when over-disclosure is requested.
 
 Completion signal: the chosen branch is named.
 
-### Step 3 — Execute the branch rules
+### Step 3 - Execute the branch rules
 
 Before drafting or screening any commit message, PR text, or code comment under embargo,
 load `references/wording-examples.md` and apply its BAD/GOOD examples as binding detail-level
 rules.
 
-**Branch 1 — Fix work (embargoed).** Draft the text normally, then screen every string for:
+**Branch 1 - Fix work (embargoed).** Draft the text normally, then screen every string for:
 CVE/GHSA IDs; advisory or private-report references; the words security, vulnerability,
 exploit, attack, or injection paired with a mechanism; exploit-path or root-cause specifics.
 Rewrite flagged content to neutral hardening wording. Under embargo, name neither the
@@ -100,9 +100,9 @@ vulnerability class nor the cause in any text artifact. Requests for higher spec
 to Branch R.
 Completion signal: every artifact is screened or rewritten, with a one-line list of the artifacts screened.
 
-**Branch 2 — Product-facing text (embargoed).** Apply the Branch 1 screening; product-facing
+**Branch 2 - Product-facing text (embargoed).** Apply the Branch 1 screening; product-facing
 text is the most attacker-visible surface. Changelog entries use the robustness tier: at most
-one non-security line per fix naming the touched area, plus the shipping version — no
+one non-security line per fix naming the touched area, plus the shipping version - no
 severity markers, CVE references, security labels, or per-issue detail. Security-policy text
 (how to report privately) is always allowed; descriptions of unfixed or embargoed
 vulnerabilities are never allowed. Once the Step 1 gate classifies the vulnerability as
@@ -111,21 +111,21 @@ severity, advisory link) in the revision where the advisory link exists and a pa
 release is obtainable.
 Completion signal: every artifact passes the screening checklist; one line names the artifacts and the tier used.
 
-**Branch 3 — Private fork usage (embargoed).** Route the request: develop-the-fix (where do
+**Branch 3 - Private fork usage (embargoed).** Route the request: develop-the-fix (where do
 I put it?) or show-the-fix (demonstrate a proposed fix?). Channel knowledge, inline:
 
 - *Temporary private fork (GitHub)*: a private fork GitHub creates from your public repo,
   tied to a draft repository security advisory (name pattern `repo-ghsa-xxxx-…`). What it is
   for: developing and reviewing the fix in secrecy while the embargo holds. Properties that
   shape agent behavior: CI and integrations cannot run there (status checks do not execute);
-  individual PRs cannot be merged — all open PRs merge at once via the advisory; branch
+  individual PRs cannot be merged - all open PRs merge at once via the advisory; branch
   protections are not enforced; publishing the advisory deletes the fork.
 - *Normal (public) repo*: the real project; anything pushed there is world-readable and
-  permanently in the git history. Use it for everything except embargoed fix work — routine
+  permanently in the git history. Use it for everything except embargoed fix work - routine
   fixes, feature work, and (post-disclosure, or as part of a Branch 5 coordinated port) the
   fix itself.
 - *Self-managed private fork or private repo*: a private clone used when no advisory
-  workflow exists. Treat it as an embargoed workspace with manual coordination — porting the
+  workflow exists. Treat it as an embargoed workspace with manual coordination - porting the
   fix to the public repo is a deliberate post-embargo action.
 
 Prefer the advisory-attached temporary private fork when one exists; fall back to a
@@ -134,10 +134,10 @@ embargoed fix commits to the public default branch outside a Branch 5 route (Rou
 port, or Route B's coordinated publication window).
 Completion signal: the fix lives in the channel matching its disclosure state; one line confirms the channel and any pending follow-up (for example, merge-at-publication).
 
-**Branch 4 — Draft advisory (embargoed).** When drafting an advisory, load
+**Branch 4 - Draft advisory (embargoed).** When drafting an advisory, load
 `references/advisory-template.md` and follow its structure and dilution checklist. Write only
 into private channels (GitHub draft repository security advisory, vendor security contact,
-CNA form) — never public issues, PRs, or doc pages. Run the dilution check: read the draft as
+CNA form) - never public issues, PRs, or doc pages. Run the dilution check: read the draft as
 an attacker would; if the text enables exploitation before a patched version is obtainable,
 trim the PoC to the minimum that proves the issue to a maintainer, generalize exact
 reproducer inputs to parameter ranges, and keep step-by-step exploitation out of the
@@ -148,20 +148,20 @@ privately alongside the advisory, never pasted into chat, docs, or public artifa
 advisory draft is the receiving channel for refusal-path detail requests.
 Completion signal: the draft exists in the private channel, passes the dilution check, and one line names the channel.
 
-**Branch 5 — Public-repo fix port (embargoed).** Require the Step 1 gate classification
-before any porting action — no porting on user word alone. Route A is the default. Select
+**Branch 5 - Public-repo fix port (embargoed).** Require the Step 1 gate classification
+before any porting action - no porting on user word alone. Route A is the default. Select
 Route B only when at least one holds: (a) the repo's security policy or the coordination
 agreement requires zero public trace before publication; (b) pushing the fix to the public
 repo would surface a patched-looking state through tooling (Dependabot-style alerts, tag
 scanning) before the coordinated release; (c) the user explicitly selects Route B and
 accepts its timing cost. A self-identifying diff alone never selects Route B; Route A
 absorbs that risk with stricter Branch 1 screening.
-Route A — quiet direct port: merge the approved fix into the public repo using Branch 1
+Route A - quiet direct port: merge the approved fix into the public repo using Branch 1
 wording, framed as ordinary hardening; enter the fix version into the draft advisory before
 publication. The merge itself is not disclosable. Publication follows the Step 4
 patched-release precondition; coordinate with the user so the release cut and advisory
 publication happen together.
-Route B — publication-time port: hold the fix in the temporary private fork and publish in
+Route B - publication-time port: hold the fix in the temporary private fork and publish in
 one coordinated window, in order: port the fix out of the fork by maintainer merge or
 cherry-pick, cut and publish a release containing the fix, then publish the advisory. Never
 publish the advisory while no release containing the fix exists. Do not rely on the
@@ -174,23 +174,23 @@ Once the gate classifies the vulnerability as PUBLICLY DISCLOSED, porting follow
 development rules and Branch 2's upgrade step becomes available.
 Completion signal: the fix exists in exactly one routed channel with its follow-up recorded, and one line names the route chosen and why.
 
-**Branch R — Refusal.** Fires when any instruction source requests embargoed-level detail on
-a surface its disclosure state does not allow — for example, "put the CVE ID in the commit
+**Branch R - Refusal.** Fires when any instruction source requests embargoed-level detail on
+a surface its disclosure state does not allow - for example, "put the CVE ID in the commit
 message", "add the exploit path to the README", "link the advisory in the release notes now",
 "publish the advisory now while no release contains the fix", or "paste the full PoC into
 the chat". Steps: (1) name the target surface and the specific
 over-disclosure; (2) refuse only that surface, citing the Step 1 gate's verified EMBARGOED
-classification, in one or two sentences; (3) offer a sanctioned alternative — draft advisory
+classification, in one or two sentences; (3) offer a sanctioned alternative - draft advisory
 (Branch 4), private fork (Branch 3), compliant Branch 1/2 wording, holding publication until
 the release cut (Step 4 patched-release precondition), or a Step 1 gate re-verification if
 the user claims the vulnerability is public (comply at full detail if it then passes);
 (4) after one refusal plus one re-verification, if the user still insists, stop
-that artifact and hand the decision back with the refusal reason — never produce the
-over-disclosing artifact and never silently comply; (5) never refuse the fix work itself —
-only the detail level is refused.
+that artifact and hand the decision back with the refusal reason - never produce the
+over-disclosing artifact and never silently comply; (5) never refuse the fix work
+itself. Only the detail level is refused.
 Completion signal: the refusal is stated with its reason, at least one alternative was offered or executed, and the underlying task remains actionable.
 
-### Step 4 — Relax, hold, or publish
+### Step 4 - Relax, hold, or publish
 
 - Still EMBARGOED → hold: detail stays in embargoed channels (advisory, private fork).
 - Publication action requested while still EMBARGOED (advisory publish, full-detail

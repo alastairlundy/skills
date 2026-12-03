@@ -1,7 +1,7 @@
 ---
 name: write-changelog
 description: >-
-  Generates an ecosystem-aware, user-facing markdown changelog in the Keep a Changelog 1.1.0 format by analyzing git history, transforming commit messages, and categorizing changes into logical sub-projects. Use when the user wants to write a changelog/release notes, or wants to know what happened between two specified versions. Do not use for summarizing git commit changes.
+  Generates an ecosystem-aware, user-facing markdown changelog in the Keep a Changelog 1.1.0 format by analyzing git history, transforming commit messages, and categorizing changes into sub-projects. Use when the user wants to write a changelog/release notes, or wants to know what happened between two specified versions. Do not use for summarizing git commit changes.
 license: MIT
 ---
 
@@ -18,10 +18,10 @@ Format note: the output format is based on [Keep a Changelog](https://keepachang
 
 ## When Not to Use
 
-- For extremely large commit ranges where high-level manual curation is required.
+- For commit ranges too large to curate by hand.
 - In repositories with fewer than 5 commits between the prior and target points, or with no tags in the range.
 
-The 5-commit threshold is a default, not a hard rule; a user may override by ignoring this guidance. The empty-range abort in Step 2 is the mechanical guard that catches the genuine edge case.
+The 5-commit threshold is a default, not a hard rule; a user may override by ignoring this guidance. Step 2 aborts on an empty range; that check is automatic.
 
 ## Inputs
 
@@ -35,10 +35,10 @@ The 5-commit threshold is a default, not a hard rule; a user may override by ign
 
 ### Step 1: Project discovery
 - **Glossary**: a *Package* is a Sub-project that is BOTH a library AND distributable via a package manager (Cargo, NPM, NuGet, etc.). "Sub-projects" and "Packages" are related but not synonymous; this skill uses "Sub-projects" as the standard term.
-- **First-run probe** (always run, before naming a destination): scan for any of `CHANGELOG.md`, `HISTORY.md`, `RELEASES.md`, `docs/changelog.md`. If found, surface the path to the user and default the destination to that path; the user may override.
-- Identify sub-projects in an ecosystem-aware manner:
+- **First-run probe** (always run, before naming a destination): scan for any of `CHANGELOG.md`, `HISTORY.md`, `RELEASES.md`, `docs/changelog.md`. If found, show the user the path and default the destination to that path; the user may override.
+- Identify sub-projects by ecosystem:
     1. Scan for project files (`.csproj`, `package.json`, `go.mod`, `pom.xml`, etc.) at the top level using `glob`.
-    2. **Sub-projects threshold**: sub-project sections are introduced only when 2 or more project files are detected at the top level. A 1-project-file repo falls back to Global grouping; the 2+ threshold is the trigger.
+    2. **Sub-projects threshold**: add sub-project sections only when 2 or more project files are at the top level. With 1 project file, use Global grouping.
     3. If no project files are found, group by top-level directories. Exclude any directory that appears in the repo's `.gitignore`, plus the three explicit carve-outs (`docs/`, `.github/`, `tests/`). Gitignore parsing must handle wildcards, negation (`!`), and anchored patterns; behaviour on an unparseable pattern is to fail open (include) rather than fail closed, so a changelog is never silently dropped.
     4. If `.gitignore` is absent or unparseable, fall back to the inline list: exclude `docs/`, `.github/`, `tests/`.
     5. If the structure is still ambiguous:
@@ -47,7 +47,7 @@ The 5-commit threshold is a default, not a hard rule; a user may override by ign
 
 ### Step 2: Commit retrieval & analysis
 - Retrieve git history for the specified range.
-- **Empty-range guard**: if the retrieved commit list is empty, emit a one-line human-readable explanation ("The commit range is empty - no changelog to generate."). Do not write a changelog.
+- **Empty-range guard**: if the retrieved commit list is empty, output a one-line explanation ("The commit range is empty - no changelog to generate."). Do not write a changelog.
 - For each commit, determine the category using a tiered analysis:
     1. **Conventional Commit Check**: if the commit message has a Conventional Commit prefix, map it to the corresponding category using the table below.
     2. **Security Check**: if the commit message contains a `security:` prefix, a CVE reference (`CVE-YYYY-NNNNN`), or a GHSA reference (`GHSA-xxxx-xxxx-xxxx`), classify the commit as Security regardless of any other prefix. The security check may be applied at tier 1 alongside the prefix check.
@@ -67,14 +67,14 @@ Conventional Commit prefix mapping (co-located with the tier list so the two do 
 | `chore:` | Changed |
 | (no prefix) | Changed (default) |
 
-**Autonomous-mode rule** (when the ask-questions skill is unavailable or the user declines): the Conventional Commit prefix mapping above is the primary signal; tier 3 (diff analysis) may be applied, but tier 4 (user prompt) is skipped and the default "Changed" is used. The dependency-classification rule (Step 5) is the secondary signal that overrides the prefix for `chore:`-prefixed commits that touch dependency files.
+**Autonomous-mode rule** (when the ask-questions skill is unavailable or the user declines): start with the Conventional Commit prefix mapping above, apply tier 3 (diff analysis) if needed, skip tier 4 (user prompt), and use the default "Changed". The dependency-classification rule (Step 5) overrides the prefix for `chore:`-prefixed commits that touch dependency files.
 
 ### Step 3: Message transformation
 - Rewrite commit messages to be "changelog style":
     - Convert imperative ("Add X") to descriptive ("Added X").
     - Remove technical noise (e.g., "closes #123", JIRA IDs).
-    - Summarize long, rambling messages into concise, impact-focused sentences.
-    - Validate the transformation against the diff to ensure no meaning is lost.
+    - Summarize long messages in a few sentences that state the impact.
+    - Check the rewrite against the diff to confirm it keeps the meaning.
 
 ### Step 4: Sub-project section title selection
 - Analyze the repo structure to recommend a title for the first changelog sub-project section (an H3 heading inside the version section, see Step 5):
@@ -85,7 +85,7 @@ Conventional Commit prefix mapping (co-located with the tier list so the two do 
 - **Step 4.2 - Fallback**: if the ask-questions skill is unavailable or the user declines, default to "Global" (e.g., `### Global`).
 
 ### Step 5: Markdown construction
-- **Preamble** (emitted when creating a new file; skipped when appending to an existing file that already has it):
+- **Preamble** (included when creating a new file; skipped when appending to an existing file that already has it):
 
     ```markdown
     # Changelog
@@ -144,23 +144,23 @@ Conventional Commit prefix mapping (co-located with the tier list so the two do 
 - If the destination file already exists, present a three-way choice (interactive run):
     1. **Overwrite** - replace the existing file.
     2. **Append** - insert a new `## [<version>] - <date>` section above the existing newest version section (Keep a Changelog is reverse chronological); do not duplicate the Preamble.
-    3. **Refuse** - do not write to disk. Output the final markdown to the conversation and surface a one-line offer: "Say `write to <path>` to save to a new location."
-- **Autonomous mode**: the three-way choice collapses to a deterministic default of **Append** (insert the new `## [<version>] - <date>` section above the existing newest version section; preserves prior release history). Overwrite is never performed without explicit interactive confirmation, so an unattended run cannot erase an existing changelog. When the user explicitly refuses in interactive mode, no file is written.
+    3. **Refuse** - do not write to disk. Output the final markdown to the conversation and add a one-line offer: "Say `write to <path>` to save to a new location."
+- **Autonomous mode**: the three-way choice defaults to **Append** (insert the new `## [<version>] - <date>` section above the existing newest version section, preserving prior release history). Never overwrite without explicit interactive confirmation, so an unattended run cannot erase an existing changelog. When the user explicitly refuses in interactive mode, write no file.
 - When no destination is provided, output the final markdown string to the conversation. In non-interactive runs, the skill applies the Step 1, Step 2, and Step 4 fallbacks above and does not prompt the user.
 
 ## Validation
 
 - [ ] The version heading matches `## [<tag-as-is>] - <YYYY-MM-DD>` (ISO 8601 date, tag used without rewriting); `## [Unreleased]` is used when the target is HEAD with no final version.
 - [ ] New files carry the Keep a Changelog preamble; appends to existing files do not duplicate it.
-- [ ] Step 1's first-run probe ran and any pre-existing changelog (`CHANGELOG.md`, `HISTORY.md`, `RELEASES.md`, `docs/changelog.md`) was surfaced before the destination was named.
+- [ ] Step 1's first-run probe ran and any pre-existing changelog (`CHANGELOG.md`, `HISTORY.md`, `RELEASES.md`, `docs/changelog.md`) was shown to the user before the destination was named.
 - [ ] Step 1's directory exclusion used `.gitignore` plus the `docs/` / `.github/` / `tests/` carve-outs (or the inline-list fallback when `.gitignore` is absent or unparseable).
 - [ ] Sub-project sections appear only when 2 or more project files were detected at the top level, as H3 headings.
-- [ ] Step 2's empty-range guard emitted the one-line empty-range explanation when the commit list was empty; no changelog was written.
-- [ ] Each commit's category was determined via the tiered analysis (Conventional Commit prefix → security reference → diff analysis → user prompt) using the mapping table in Step 2.
+- [ ] Step 2's empty-range guard output the one-line empty-range explanation when the commit list was empty; no changelog was written.
+- [ ] Each commit's category was determined with the tiered analysis (Conventional Commit prefix → security reference → diff analysis → user prompt) and the mapping table in Step 2.
 - [ ] Category headings are plain `#### Added` / `#### Changed` / `#### Deprecated` / `#### Removed` / `#### Fixed` / `#### Security`, in Keep a Changelog order, with empty categories omitted; no emoji or "Non Source Code" headings appear.
 - [ ] Step 4 presented exactly three named choices ("Global", "All Packages", "All Projects"); no "Other (specify)" option was offered. When the fallback ran, the sub-project heading is `### Global`.
 - [ ] Step 5's dependency classification used `references/dependency-classification.md` (loaded before any dependency commit was classified) and the inline summary mirrors the reference.
-- [ ] Commit messages are transformed from developer-style to user-facing style.
+- [ ] Commit messages were rewritten from developer style to user-facing style.
 - [ ] Global dependency sub-groups (Runtime, CI, Testing) appear as bold run-in labels only when they contain entries.
 - [ ] The link footer contains a compare link for the new version when the remote URL was derivable; no footer when it was not.
 - [ ] Step 6's three-way choice (overwrite / append / refuse) was offered when the destination already existed; on append, the new section was inserted above the existing newest version; on refusal, the final markdown was output to the conversation with the one-line "write to `<path>`" offer. In autonomous mode the default is Append, never Overwrite.

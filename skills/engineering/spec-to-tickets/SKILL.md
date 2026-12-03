@@ -67,7 +67,7 @@ The input must contain all four of -
 
 Print the criteria status (one line per criterion: met / missing) as part of the Step 3 output and list which `Dxxx`/`Txxx` records the proposed tickets would cover. Proceed to Step 4 if all four are met; the user can interject at any point in the conversation. If all four criteria are missing entirely, do not abort - check whether the user has access to a skill that creates specifications or requirements documents; recommend it if available, otherwise name no specific skill, to develop the missing input. If one or more criteria are missing (but not all four), abort and report which criteria are unsatisfied. Suggest checking whether the user has access to a skill that creates specifications or requirements documents; recommend it if available, otherwise name no specific skill.
 
-**Decision Ledger `Ixxx` discipline (when a ledger is present)** - the agent does not own a Decision Ledger, but it does append `Ixxx` records to the input ledger. Before presenting any clarifying question to the user in this step (for example, the four-question walkthrough above, the all-four-missing routing question, the one-or-more-missing abort question, the DDD-alignment routing question, or any other gap surfaced in Step 3), append a fresh `Ixxx` record to the input ledger with `Prompt` filled and the other three fields marked `TBD`, then bump the `<!-- next-i: Ixxx -->` sentinel. After the user answers, edit the same `Ixxx` record in place to fill `User Response`, `Resolution`, and `Notes`. Never amend `Prompt`, never duplicate the `Ixxx`, never move it. If the user re-opens a question in a later turn, add a fresh `Ixxx` for the re-ask; do not amend the prior record. If the question is gated behind a checklist that has not yet been met (for example, the all-four-missing branch), do not append an `Ixxx` until the question is actually presented. The full Ixxx record template, TBD placeholder pattern, and sentinel-update convention are in `references/decision-ledger.md`.
+**Decision Ledger `Ixxx` discipline (when a ledger is present)** - the agent does not own a Decision Ledger, but it does append `Ixxx` records to the input ledger. Before presenting any clarifying question to the user in this step (for example, the four-question walkthrough above, the all-four-missing routing question, the one-or-more-missing abort question, the DDD-alignment routing question, or any other gap surfaced in Step 3), append a fresh `Ixxx` record to the input ledger with `Prompt` filled and the other three fields marked `TBD`, then bump the `<!-- next-i: Ixxx -->` sentinel. After the user answers, edit the same `Ixxx` record in place to fill `User Response`, `Resolution`, and `Notes`. Never amend `Prompt`, never duplicate the `Ixxx`, never move it. If the user re-opens a question in a later turn, add a fresh `Ixxx` for the re-ask; do not amend the prior record. If the question is gated behind a checklist that has not yet been met (for example, the all-four-missing branch), do not append an `Ixxx` until the question is presented. The full Ixxx record template, TBD placeholder pattern, and sentinel-update convention are in `references/decision-ledger.md`.
 
 #### Step 4 - Codebase exploration
 
@@ -147,7 +147,7 @@ Prefer Independent over Collaborative. A ticket should only be Collaborative if 
 
 ##### Coherence unit
 
-Tickets are sized by what they coherently cover, not by time or effort. The same primitive applies to both human and AI-agent implementers, producing a single ticket shape.
+Tickets are sized by what they coherently cover, not by time or effort. The same rule applies to both human and AI-agent implementers, producing a single ticket shape.
 
 ##### Ticket-set coherence
 
@@ -174,7 +174,7 @@ If a Decision Ledger is present, every `Dxxx` and `Txxx` record must be cited by
 
 The agent does not own a Decision Ledger, but it does append `Ixxx` records to the input ledger. Before presenting any clarifying question to the user in this step (for example, a coverage-gap question from the matrix above, a coherence-validation rescope question, the multi-part validation question in item 4 below, a user-feedback clarification in item 5, a custom-pattern validation in section 6.1, or any other clarification needed to commit the decomposition), append a fresh `Ixxx` record to the input ledger with `Prompt` filled and the other three fields marked `TBD`, then bump the `<!-- next-i: Ixxx -->` sentinel. After the user answers, edit the same `Ixxx` record in place to fill `User Response`, `Resolution`, and `Notes`. Never amend `Prompt`, never duplicate the `Ixxx`, never move it. If the user re-opens a question in a later turn (for example, after a section 6.1 pattern shift), add a fresh `Ixxx` for the re-ask; do not amend the prior record. Coverage gaps and scope gaps drive new `Ixxx` records, never edits to the proposed ticket bodies - the body changes happen in the same turn, after the `Ixxx` is completed, and the ticket body is what the citation refers to.
 
-When the spec explicitly enumerates components or modules, use them as the basis for decomposition rather than deriving slices independently. Each component becomes a ticket, with a scaffolding/integration ticket if needed.
+When the spec explicitly enumerates components or modules, use them as the basis for decomposition rather than deriving slices independently. Each component becomes a ticket, with a setup/integration ticket if needed.
 
 1. Propose the full decomposition as a table or structured list. For each ticket, show:
    - Title
@@ -217,7 +217,7 @@ Before publishing, detect whether tickets already exist for this source material
 **If existing tickets are found:**
 - **If the spec/PRD is available** - proceed with the normal workflow as if the tickets don't exist. Prompt the user before overwriting each existing ticket when a semantic conflict exists.
 - **If the spec/PRD is NOT available** - read the existing tickets and update them to conform to the skill's template and guidance (goal, what to build, acceptance criteria, context pointers, etc.). Preserve the existing ticket content and structure where it meets the guidance.
-  - **If the existing tickets lack sufficient information to enable meaningful improvements** - gracefully fail. Explain to the user why the update is not possible (insufficient context in existing tickets) and suggest creating or providing the spec/PRD to enable proper decomposition.
+  - **If the existing tickets lack sufficient information to enable meaningful improvements** - abort. Explain to the user why the update is not possible (insufficient context in existing tickets) and suggest creating or providing the spec/PRD to enable proper decomposition.
 
 **Permission-rejection handling** - if the tool/harness rejects a write to an existing ticket, the LLM shall treat the rejection as a denial to respect, not as a routine outcome. The LLM shall not bring substitute tickets into existence, nor take any other action to work around the denied write, and shall not retry the write through an alternate path. Instead, the LLM shall surface the rejection to the user, state which ticket and operation were blocked, and ask how to proceed. A rejection is not a license to bypass the denial.
 
@@ -288,7 +288,7 @@ After publishing, present a summary to the user containing -
 5. **Output location** - issue numbers or file paths where tickets were saved; for the local-markdown branch, include the resolved grouping strategy so the user can verify.
 6. **Decision Ledger coverage matrix** - a summary of how the proposed tickets cover every `Dxxx`/`Txxx` record in the ledger. A single-line "All ledger records cited" is sufficient if coverage is full; otherwise list gaps and unresolved records.
 
-The summary should be scannable - use clear structure (headings, tables, lists) so key information is quickly findable. Include enough detail to be useful without requiring the user to read the tickets, but avoid reproducing ticket content verbatim.
+The summary should be scannable - use clear structure (headings, tables, lists) so key information is easy to find. Include enough detail to be useful without requiring the user to read the tickets, but avoid reproducing ticket content verbatim.
 
 **Decision Ledger and blueprint deletion prompt (when source files are present)** - when a Decision Ledger or implementation blueprint was consumed as input in Step 2, present a non-blocking post-creation prompt after the summary report, asking whether to delete the source files now that the tickets are published. The prompt covers the input Decision Ledger (`docs/decisions/DECISIONS-<repo>-<feature>.md` or whatever path the user named) and any companion implementation blueprint named in the same path family (for example, `docs/blueprints/BLUEPRINT-<repo>-<feature>.md`). The prompt is rendered as a separate `### Source-file cleanup` section after the coverage matrix; it offers three explicit options - delete both files now, delete the ledger only, or keep both files (defer indefinitely). The prompt does not block on a response - the user can decline - and the agent does not auto-delete. When no Decision Ledger or implementation blueprint was provided as input, this section is omitted entirely. Do not modify the input ledger records as part of the prompt; the `Ixxx` records appended during the session stay in the ledger if the user keeps the file.
 
@@ -314,7 +314,7 @@ The summary should be scannable - use clear structure (headings, tables, lists) 
 - [ ] Every ticket's `Blocked by` field uses issue numbers for issue-tracker targets and basenames for local markdown.
 - [ ] The YAML-breaking-characters check is applied at write time per Step 8's rule, not as a post-hoc validation.
 - [ ] Ticket count is at least 2 (with no exception).
-- [ ] Each ticket satisfies the coherence primitive - it is a single mergeable change, a reviewable unit, and addresses a single logical concern.
+- [ ] Each ticket satisfies the coherence rule - it is a single mergeable change, a reviewable unit, and addresses a single logical concern.
 - [ ] All tickets in the set collectively work toward a shared objective.
 - [ ] The coherence validation gate was applied during proposal - any ticket failing a sub-criterion was rescoped or split before acceptance.
 - [ ] No abbreviations are used in ticket content or workflow output unless defined in GLOSSARY.md/glossary or explicitly used by the user/spec. Unfamiliar abbreviations are clarified in brackets on first use. "User Stories" is never abbreviated to `US` - `US` is overloaded with "United States" in some domains, and is a common abbreviation-collision target across other domains as well.
@@ -327,7 +327,7 @@ The summary should be scannable - use clear structure (headings, tables, lists) 
 - [ ] If a write to an existing ticket is rejected by the tool/harness, the agent does not bring substitute tickets into existence or retry through an alternate path; it surfaces the rejection to the user and asks how to proceed.
 - [ ] Every ticket has a Recommended Workflow section with at least 1 step.
 - [ ] Each workflow step has all four elements: (1) verb-phrase title, (2) Where (file paths or N/A), (3) bulleted actions, (4) Verify (verification check or N/A).
-- [ ] Workflow derivation follows the priority order spec structure → codebase context → standard patterns; the priority order is the tie-breaker when the three inputs conflict, and the agent surfaces the conflict in plain English ("inputs X and Y conflicted; chose Y because [reason]") with a one-line inline override note permitted.
+- [ ] Workflow derivation follows the priority order spec structure, then codebase context, then standard patterns; the priority order is the tie-breaker when the three inputs conflict, and the agent surfaces the conflict in plain English ("inputs X and Y conflicted; chose Y because [reason]") with a one-line inline override note permitted.
 - [ ] Workflow steps respect dependencies between steps (a step producing an artifact consumed by another comes first). Reordering by the implementer is permitted.
 - [ ] Per-step Verify lines are micro-verifications distinct from per-ticket Acceptance criteria (macro-verifications).
 - [ ] If the skill aborted in Step 3, the abort reason and the suggested next step (check whether the user has access to a skill that creates specifications or requirements documents) are surfaced in the output.
