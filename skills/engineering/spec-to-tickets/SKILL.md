@@ -219,7 +219,7 @@ Before publishing, detect whether tickets already exist for this source material
 - **If the spec/PRD is NOT available** - read the existing tickets and update them to conform to the skill's template and guidance (goal, what to build, acceptance criteria, context pointers, etc.). Preserve the existing ticket content and structure where it meets the guidance.
   - **If the existing tickets lack sufficient information to enable meaningful improvements** - gracefully fail. Explain to the user why the update is not possible (insufficient context in existing tickets) and suggest creating or providing the spec/PRD to enable proper decomposition.
 
-**Permission-rejection expectation** - if the tool/harness rejects a write to an existing ticket, the LLM shall treat the rejection as the expected response and create new tickets instead. The LLM shall not interpret a rejection as an error.
+**Permission-rejection handling** - if the tool/harness rejects a write to an existing ticket, the LLM shall treat the rejection as a denial to respect, not as a routine outcome. The LLM shall not bring substitute tickets into existence, nor take any other action to work around the denied write, and shall not retry the write through an alternate path. Instead, the LLM shall surface the rejection to the user, state which ticket and operation were blocked, and ask how to proceed. A rejection is not a license to bypass the denial.
 
 #### Step 8 - Ticket generation
 
@@ -324,6 +324,7 @@ The summary should be scannable - use clear structure (headings, tables, lists) 
 - [ ] Custom patterns are validated against skill constraints before proceeding.
 - [ ] The custom-patterns validation rule appears in both Step 6.1 and this Validation list.
 - [ ] Step 7 asks the user before overwriting existing tickets.
+- [ ] If a write to an existing ticket is rejected by the tool/harness, the agent does not bring substitute tickets into existence or retry through an alternate path; it surfaces the rejection to the user and asks how to proceed.
 - [ ] Every ticket has a Recommended Workflow section with at least 1 step.
 - [ ] Each workflow step has all four elements: (1) verb-phrase title, (2) Where (file paths or N/A), (3) bulleted actions, (4) Verify (verification check or N/A).
 - [ ] Workflow derivation follows the priority order spec structure → codebase context → standard patterns; the priority order is the tie-breaker when the three inputs conflict, and the agent surfaces the conflict in plain English ("inputs X and Y conflicted; chose Y because [reason]") with a one-line inline override note permitted.
