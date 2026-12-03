@@ -145,7 +145,7 @@ Conventional Commit prefix mapping (co-located with the tier list so the two do 
     1. **Overwrite** - replace the existing file.
     2. **Append** - insert a new `## [<version>] - <date>` section above the existing newest version section (Keep a Changelog is reverse chronological); do not duplicate the Preamble.
     3. **Refuse** - do not write to disk. Output the final markdown to the conversation and surface a one-line offer: "Say `write to <path>` to save to a new location."
-- **Autonomous mode**: the three-way choice collapses to a deterministic default (overwrite is the safest for an unattended CI run; an open follow-up may revise this). When the user explicitly refuses overwrite in interactive mode, no file is written.
+- **Autonomous mode**: the three-way choice collapses to a deterministic default of **Append** (insert the new `## [<version>] - <date>` section above the existing newest version section; preserves prior release history). Overwrite is never performed without explicit interactive confirmation, so an unattended run cannot erase an existing changelog. When the user explicitly refuses in interactive mode, no file is written.
 - When no destination is provided, output the final markdown string to the conversation. In non-interactive runs, the skill applies the Step 1, Step 2, and Step 4 fallbacks above and does not prompt the user.
 
 ## Validation
@@ -163,7 +163,7 @@ Conventional Commit prefix mapping (co-located with the tier list so the two do 
 - [ ] Commit messages are transformed from developer-style to user-facing style.
 - [ ] Global dependency sub-groups (Runtime, CI, Testing) appear as bold run-in labels only when they contain entries.
 - [ ] The link footer contains a compare link for the new version when the remote URL was derivable; no footer when it was not.
-- [ ] Step 6's three-way choice (overwrite / append / refuse) was offered when the destination already existed; on append, the new section was inserted above the existing newest version; on refusal, the final markdown was output to the conversation with the one-line "write to `<path>`" offer.
+- [ ] Step 6's three-way choice (overwrite / append / refuse) was offered when the destination already existed; on append, the new section was inserted above the existing newest version; on refusal, the final markdown was output to the conversation with the one-line "write to `<path>`" offer. In autonomous mode the default is Append, never Overwrite.
 
 ## Common pitfalls
 
