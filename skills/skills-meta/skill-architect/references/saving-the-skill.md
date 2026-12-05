@@ -71,6 +71,7 @@ Before reporting completion, verify:
 - [ ] Skill name is lowercase with hyphens only; no leading, trailing, or consecutive hyphens.
 - [ ] Description is non-empty and under 1024 characters.
 - [ ] Description uses `>-` block-fold syntax.
+- [ ] Description contains a `Use when [ABC].` sentence and a `Don't use when [DEF].` sentence whose clauses match the When to Use and When Not to Use sections.
 - [ ] `license` is present in frontmatter only if the user confirmed a license in Step 4; if the user deferred, the field is omitted and the open question is surfaced in the completion report.
 - [ ] All mandatory sections (When to Use, When Not to Use, Workflow, Validation) are present.
 - [ ] SKILL.md body is under 500 lines.
