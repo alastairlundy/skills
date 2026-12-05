@@ -2,6 +2,7 @@
 name: architecture-survey
 description: >-
   Surveys a codebase for consolidation opportunities and delivers them as a visual HTML report, then grills the chosen candidate through to a decision. Use when a user asks to improve codebase architecture, find refactoring or module-consolidation candidates, review how module design has degraded, or run a periodic architecture survey on an actively changing codebase. Defer building the chosen refactor to technical-grilling and spec-to-tickets; defer third-party dependency health to dependency-review.
+disable-model-invocation: true
 license: MIT
 ---
 
