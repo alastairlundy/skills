@@ -47,6 +47,10 @@ The grilling skill family has gone through three phases:
 
 3. **Single self-contained skill** - `grilling` was removed. `technical-grilling` absorbed the shared reference set (tone, options, recommendations, convergence, ledger, locked-question-format) as reworded single-skill copies. This ADR is the sole record of the merge history.
 
+## Status note (2026-12-04)
+
+The self-containment decision in this ADR was reversed by ADR 0005: the repo's grilling skills now depend on upstream `mattpocock/skills` and invoke `grilling` and `domain-modeling` through the Skill tool. The consolidation into a single `technical-grilling` skill stands; only its isolation changed.
+
 ## Relationship to ADR 0002
 
 ADR 0002's YAML-craft lessons on trigger discipline remain valid and are not superseded. The status note appended to ADR 0002 records the removal; this ADR provides the full motivation and lineage. ADR 0002 addressed *how* to discriminate between competing skills; this ADR addresses *why* the competition was eliminated.
