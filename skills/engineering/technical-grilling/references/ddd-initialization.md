@@ -149,10 +149,9 @@ When suggesting an ADR, explicitly state which of these three
 criteria triggered the suggestion.
 
 When the user accepts an ADR offer, create the file through the
-`repo-docs` skill (Lane 2: ADR Creation). That skill owns the
-authoritative ADR template (`references/ADR-FORMAT.md` within
-`repo-docs`), the sequential-ID rule, and index updates. Do not
-write the ADR file directly from this skill.
+`domain-modeling` skill. That skill owns the authoritative ADR
+template (`ADR-FORMAT.md` within `domain-modeling`) and the
+sequential-ID rule. Do not write the ADR file directly from this skill.
 
 If the user declines an ADR suggestion for a decision that meets all
 three criteria, the decline is itself an ADR-worthy event. Re-offer

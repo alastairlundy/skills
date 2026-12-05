@@ -79,8 +79,8 @@ reference files exist and are readable. Then load and read in full:
 - term-resolution.md - *eager*. Writing resolved terms to GLOSSARY.md.
 - ADR-FORMAT.md is not shipped by this skill. When the session offers
   an ADR and the user accepts it, create the file through the
-  `repo-docs` skill (its Lane 2: ADR Creation), which owns the
-  authoritative ADR template (`repo-docs/references/ADR-FORMAT.md`).
+  `domain-modeling` skill, which owns the authoritative ADR template
+  (`ADR-FORMAT.md` within `domain-modeling`).
 - tone-and-output.md - *eager*. Neutral tone, slop patterns, grouping nouns, pre-emit audit.
 - locked-question-format.md - *eager*. The branch heading, header, and
   3-data-row context table.
