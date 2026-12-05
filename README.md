@@ -14,7 +14,7 @@ npx skills@latest add alastairlundy/skills
 Pick the skills you want, and which coding agents you want to install them on. 
 
 ### Dependence on Matt Pocock's skills 
-The skills in this repo don't depend on or require [Matt Pocock's Skills](https://github.com/mattpocock/skills/) . That being said some of this repo's skills may benefit from those also being installed or used. ``technical-grilling`` supports using the GLOSSARY.md glossary system from ``setup-matt-pockock-skills``, and enables interaction with ``to-issues`` and ``to-prd``.
+The skills in this repo don't depend on or require [Matt Pocock's Skills](https://github.com/mattpocock/skills/). That said, some of this repo's skills may benefit from those also being installed or used. `technical-grilling` writes to the `GLOSSARY.md`/ADR domain-doc layout configured by `setup-matt-pocock-skills`, and its Decision Ledger and Implementation Blueprint feed `spec-to-tickets`. Upstream, the equivalent handoff is `to-spec` (conversation to spec) followed by `to-tickets` (spec to tickets).
 
 ## Skills
 
@@ -27,7 +27,7 @@ Domain-specific tasks for software development workflows.
 | Skill | Description | Notes | 
 |-------|-------------|-------|
 | [architecture-survey](skills/engineering/architecture-survey/) | Survey a codebase for deepening opportunities, present candidates as a visual HTML report, then grill the chosen one via `technical-grilling`. Reads ADRs and Decision Ledgers as survey memory. | Fork of Matt Pocock's ``improve-codebase-architecture`` skill, rewired for this repo's GLOSSARY.md, technical-grilling, and decision-ledger conventions. |
-| [spec-to-tickets](skills/engineering/spec-to-tickets/) | Break specs, PRDs, or conversation context into focused tickets sized by coherence, with dependency ordering. Outputs to issue trackers or local markdown. | Inspired by Matt Pocock's ``to-issues`` skill. |
+| [spec-to-tickets](skills/engineering/spec-to-tickets/) | Break specs, PRDs, or conversation context into focused tickets sized by coherence, with dependency ordering. Outputs to issue trackers or local markdown. | Inspired by Matt Pocock's `to-tickets` skill (formerly `to-issues`). |
 | [technical-grilling](skills/engineering/technical-grilling/) | Technical decision elicitation - concept/domain alignment (bounded contexts, glossary, terminology) and spec-driven implementation planning (language, framework, dependencies, structure). | |
 | [write-changelog](skills/engineering/write-changelog/) | Generate user-facing changelogs from git history in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). | |
 | [write-commit-message](skills/engineering/write-commit-message/) | Draft high-quality git commit messages from a diff, selecting Conventional Commits or plain format from an explicit request or the repo's history. | Migrated from CommitGen; folds in its `conventional-commit-message-writer`. |
