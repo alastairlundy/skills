@@ -1,6 +1,6 @@
 # Skills repository
 
-You are working in a repository of agent skill definitions (prompt templates). This repo contains no executable application code. The primary artifacts are `SKILL.md` files that define deterministic workflows for AI agents.
+You are working in a repository of agent skill definitions. This repo contains no executable application code. The primary artifacts are `SKILL.md` files that define deterministic workflows for AI agents.
 
 ## Key facts
 
@@ -41,7 +41,6 @@ Every `SKILL.md` must have:
 - H1 title: `# <Skill Name>` at the top
 - YAML frontmatter: `name`, `description` (YAML block-fold `>-`), `license: MIT`
 - Required sections: **When to Use**, **When Not to Use**, **Workflow**, **Validation**
-- Conditional sections: **Output Mode** (non-default output behaviour), **Transitions** (depends on downstream tool/skill)
 - "When to Use" must be a bulleted list of specific trigger scenarios
 - Workflow steps must be deterministic - no vague language ("be smart", "as appropriate")
 - Skills needing user clarification must include a "When to Use" bullet invoking the `ask-questions` skill
@@ -55,10 +54,8 @@ Short templates (<20 lines) live inline in `SKILL.md`. Longer templates (≥20 l
 
 ### Attribution
 
-Derived content from upstream MIT sources must include attribution in the skill's documentation or comments.
+Content predominenantly or exclusively sourced from upstream MIT sources must include attribution in the skill's documentation.
 
 ## Agent skills
 
-- **Issue tracker**: GitHub Issues via `gh` CLI - see `docs/agents/issue-tracker.md`
-- **Triage labels**: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` - see `docs/agents/triage-labels.md`
 - **Domain docs**: single-context layout, consume `GLOSSARY.md` + `docs/adr/` - see `docs/agents/domain.md`

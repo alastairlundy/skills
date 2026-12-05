@@ -14,7 +14,7 @@ npx skills@latest add alastairlundy/skills
 Pick the skills you want, and which coding agents you want to install them on. 
 
 ### Dependence on Matt Pocock's skills 
-The skills in this repo don't depend on or require [Matt Pocock's Skills](https://github.com/mattpocock/skills/) . That being said some of this repo's skills may benefit from those also being installed or used. ``technical-grilling`` supports using the GLOSSARY.md glossary system from ``setup-matt-pockock-skills``, and enables interaction with ``to-issues`` and ``to-prd``.
+The grilling addons depend on [Matt Pocock's Skills](https://github.com/mattpocock/skills/): `grill-with-ledger` reads his `grilling` and `domain-modeling` skills, so install those first (via `setup-matt-pocock-skills` or the skills.sh installer). Everything else in this repo works on its own.
 
 ## Skills
 
@@ -27,13 +27,14 @@ Domain-specific tasks for software development workflows.
 | Skill | Description | Notes | 
 |-------|-------------|-------|
 | [architecture-survey](skills/engineering/architecture-survey/) | Survey a codebase for deepening opportunities, present candidates as a visual HTML report, then grill the chosen one via `technical-grilling`. Reads ADRs and Decision Ledgers as survey memory. | Fork of Matt Pocock's ``improve-codebase-architecture`` skill, rewired for this repo's GLOSSARY.md, technical-grilling, and decision-ledger conventions. |
+| [grill-with-ledger](skills/engineering/grill-with-ledger/) | Run a relentless grilling interview that records every resolved decision into a Decision Ledger, with glossary terms and ADRs captured as they happen. | Wrapper that reads Matt Pocock's `grilling` and `domain-modeling` plus this repo's `decision-capture`. Use `technical-grilling` when you also want an Implementation Blueprint. |
+| [decision-capture](skills/engineering/decision-capture/) | Append, correct, and supersede Decision Ledger records while a grilling session resolves decisions, one approval turn at a time. | Owns the canonical record format; called by `grill-with-ledger`, `technical-grilling`, and `skill-architect`. |
 | [spec-to-tickets](skills/engineering/spec-to-tickets/) | Break specs, PRDs, or conversation context into focused tickets sized by coherence, with dependency ordering. Outputs to issue trackers or local markdown. | Inspired by Matt Pocock's ``to-issues`` skill. |
 | [technical-grilling](skills/engineering/technical-grilling/) | Technical decision elicitation - concept/domain alignment (bounded contexts, glossary, terminology) and spec-driven implementation planning (language, framework, dependencies, structure). | |
 | [write-changelog](skills/engineering/write-changelog/) | Generate user-facing changelogs from git history in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). | |
 | [write-commit-message](skills/engineering/write-commit-message/) | Draft high-quality git commit messages from a diff, selecting Conventional Commits or plain format from an explicit request or the repo's history. | Migrated from CommitGen; folds in its `conventional-commit-message-writer`. |
 | [review-commit-message](skills/engineering/review-commit-message/) | Judge an existing commit message against its diff with objective quantitative and qualitative criteria and constructive feedback. | Migrated from CommitGen (`commit-message-evaluation`). |
 | [dependency-review](skills/engineering/dependency-review/) | Audit dependencies for staleness, bloat, coupling, and deprecation. Produces a structured report. Default scope is code only. | Pass `scope: code,non-code` to opt in to OS, runtimes, hosted services, databases, and CI tooling. |
-| [repo-docs](skills/engineering/repo-docs/) | Maintain repository documentation consistency. Manages GLOSSARY.md and ADRs using project standards, and audits docs against the codebase. | Defines repo doc standards. |
 
 ### Alignment skills
 
