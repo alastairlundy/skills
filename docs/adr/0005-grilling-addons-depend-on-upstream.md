@@ -15,7 +15,7 @@ An evaluation session in December 2026 compared the two and concluded that they 
 
 The grilling skills in this repo become addons: they depend on upstream by invoking it through the Skill tool, and they never re-implement the interview.
 
-- **Dependency on upstream.** The grilling addons require the upstream `grilling` and `domain-modeling` skills to be installed (the `setup-matt-pocock-skills` routes). This reverses ADR 0004's self-containment decision for the grilling family.
+- **Dependency on upstream.** The grilling addons require the upstream `grilling` and `domain-modeling` skills to be installed via `npx skills@latest add mattpocock/skills`. This reverses ADR 0004's self-containment decision for the grilling family.
 - **`decision-capture` (new, model-invoked).** Owns the canonical Decision Ledger record format (`Dxxx` records under `docs/decisions/`), appended one record at a time as decisions resolve. The wrapper, `technical-grilling`, and `skill-architect` all call it.
 - **`grill-with-ledger` (new, user-invoked).** Calls `grilling`, `domain-modeling`, and `decision-capture`. It carries one inline rule: concept and terminology branches come before implementation branches, and the six foundation decisions are resolved only when the goal implies building. This is the everyday path.
 - **`technical-grilling` (reworked, user-invoked).** Delegates the interview to upstream `grilling` and keeps only what is uniquely its own: ledger assembly, the Implementation Blueprint, the six-check convergence sweep, and the full foundation checklist. Its interview-format, term-resolution, and tone references are deleted. The slop word lists move to `unslop`; the "you" convention stays.
@@ -41,7 +41,7 @@ The grilling skills in this repo become addons: they depend on upstream by invok
 
 **Mitigations**
 
-- The README and the skill YAML descriptions name the upstream dependency and point to the `setup-matt-pocock-skills` install routes.
+- The README and the skill YAML descriptions name the upstream dependency and point to the `npx skills@latest add mattpocock/skills` install route.
 - `spec-to-tickets` states its boundary against upstream `to-tickets` in its When Not to Use section.
 - Skills derived from upstream content name the source, per the repo's attribution convention.
 

@@ -14,12 +14,12 @@ npx skills@latest add alastairlundy/skills
 Pick the skills you want, and which coding agents you want to install them on. 
 
 ### Dependence on Matt Pocock's skills 
-`grill-with-ledger`, `technical-grilling`, and `skill-architect` each read three skills: `grilling` and `domain-modeling` from [Matt Pocock's Skills](https://github.com/mattpocock/skills/) and this repo's `decision-capture`. Each stops before the first question, naming the missing skill, if any of the three cannot be loaded - none runs a partial session. `architecture-survey` hands its picked candidate to `technical-grilling`, so it inherits the same requirement.
+`grill-with-ledger`, `technical-grilling`, and `skill-architect` each read three skills: `grilling` and `domain-modeling` from [Matt Pocock's Skills](https://github.com/mattpocock/skills/) and this repo's `decision-capture`. Each stops before the first question, naming the missing skill, if any of the three cannot be loaded - none runs a partial session. `architecture-survey` hands its picked candidate to `technical-grilling`, so it inherits the same requirement. `grill-with-ledger` also invokes this repo's `ask-questions` when input would clarify the request. If `ask-questions` cannot be loaded, it asks the clarification in plain prose, one question at a time, and continues the interview; the stop rule above applies only to the three read skills.
 
 Install each dependency where it lives:
 
-- `grilling` and `domain-modeling` (from `mattpocock/skills`): run `npx skills@latest add mattpocock/skills` (the skills.sh installer), or use the `setup-matt-pocock-skills` skill from that repo.
-- `decision-capture` (ships in this repo): run `npx skills@latest add alastairlundy/skills` from [Quickstart](#quickstart) and pick it.
+- `grilling` and `domain-modeling` (from `mattpocock/skills`): run `npx skills@latest add mattpocock/skills` (the skills.sh installer).
+- `decision-capture` and `ask-questions` (both ship in this repo): run `npx skills@latest add alastairlundy/skills` from [Quickstart](#quickstart) and pick them.
 
 ## Skills
 

@@ -31,7 +31,7 @@ Agent instructions use imperative verbs.
 
 ## Interview precedence over `ask-questions`
 
-`grilling` runs the interview, not `ask-questions`. Where their rules conflict inside an interview round, this skill's interview rules take precedence. Outside the interview, `ask-questions` applies unchanged. This includes a discrete clarification before the first round or after the session ends.
+`grilling` runs the interview, not `ask-questions`. Where their rules conflict inside an interview round, this skill's interview rules take precedence. Outside the interview, `ask-questions` applies unchanged. This includes a discrete clarification before the first round or after the session ends. If `ask-questions` cannot be loaded, ask the clarification in plain prose, one question at a time, and continue the interview; the missing-skill stop rule applies only to `grilling`, `domain-modeling`, and `decision-capture`.
 
 - **Gate 1 (Real Decision precondition).** `ask-questions` Gate 1 fails when the user has not narrowed the space to 2-4 options, and its default is to proceed without asking. During the interview, keep open-ended frontier questions even without such a narrowed set. The interview stress-tests a plan, decision, or idea. Its questions are not discrete choices. Outside the interview, apply Gate 1 and its default behavior.
 - **One question at a time.** `ask-questions` requires one question per tool call and, on the prose path, one question at a time. During the interview, the frontier rule in Workflow step 2 takes precedence. Ask the whole frontier in one round, with multiple questions at once, then wait for the answers. Outside the interview, keep the one-question-at-a-time rule.
