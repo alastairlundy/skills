@@ -2,7 +2,9 @@
 name: technical-grilling
 description: >-
   Resolves technical and code decisions: each decision gets an approval
-  turn and the six foundation choices get resolved.
+  turn and the six foundation choices get resolved. Requires upstream
+  grilling and domain-modeling from mattpocock/skills (install:
+  npx skills@latest add mattpocock/skills).
 disable-model-invocation: true
 license: MIT
 ---
