@@ -37,7 +37,9 @@ For a grilling session in a working repository (`grill-with-ledger` or
 
 For `skill-architect`, the ledger lives at
 `<target-skill-dir>/.design-ledger.md` - a hidden local file in the
-target skill directory, deleted on materialization.
+target skill directory, deleted after materialization only with the
+user's confirmation; if the user declines or defers deletion, the
+file is preserved.
 
 Examples:
 
