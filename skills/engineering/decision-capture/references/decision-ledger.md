@@ -340,10 +340,11 @@ when both artifacts are no longer needed. The reminder is
 non-blocking - the user can defer or decline.
 The ledger is not deleted automatically; the user decides.
 
-`skill-architect` creates a `.design-ledger.md` that is **deleted on
-materialization** of the `SKILL.md` (the final step of its
-save-the-skill workflow, after the file-validity checks pass). The
-deletion is conditional on file existence.
+`skill-architect` creates a `.design-ledger.md` that is **deleted after
+materialization** of the `SKILL.md` only with the user's confirmation
+(the final step of its save-the-skill workflow, after the file-validity
+checks pass). If the user declines or defers deletion, the file is
+preserved. The deletion is conditional on file existence.
 
 ## Storage conventions
 
