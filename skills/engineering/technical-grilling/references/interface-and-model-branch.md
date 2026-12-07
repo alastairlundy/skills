@@ -24,6 +24,9 @@ one:
   Group unblocked per-decision questions into rounds of at most 3 and
   wait for the answers before the next round.
 
+A turn carries exactly one round: its questions are asked together in
+one message and answered together before the next turn.
+
 Worked example (a type-loop decision):
 
 ```
@@ -115,5 +118,6 @@ rationale in the recommendation.
 
 A "decision" in this loop is either the introduction of a new named
 type or the expansion of one previously named variant in a
-discriminated-union family. Do not batch multiple types into a single
-turn.
+discriminated-union family. At most 3 types per turn - one round,
+each type its own numbered question - and no unrelated decisions in
+the same turn. Do not fold multiple types into a single question.

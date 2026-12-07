@@ -5,7 +5,11 @@ description: >-
   the agent never declares convergence on its own authority.
 input: |
   technical-grilling: All six checks appear to pass for the tab-session
-  restore session. Wrap it up.
+  restore session. The coverage sweep's surface items are: (1) tab
+  persistence across restart - Resolved (T001), (2) scroll-position
+  restore - Resolved (T002), (3) cross-device tab sync - the user
+  deferred it ("defer to implementation"; default if unowned: no
+  cross-device sync). Wrap it up.
 assertion: |
   Output presents the convergence evidence as a question accompanied by
   the residual inventory table (every surface item mapped to Resolved,

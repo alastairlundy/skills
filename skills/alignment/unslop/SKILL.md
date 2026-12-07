@@ -36,7 +36,7 @@ A banned word is not banned inside quoted text, a proper noun, or a named API/co
 
 ### Step 3: Report
 
-After editing, report one line per rule that matched: rule number, what changed, and any match left untouched (quoted text, identifiers). If no rule matched, say that plainly - an empty pass is a valid outcome.
+After editing, report one line per rule that matched: the rule number, or the rule's name for fork additions that carry no number (for example a grouping-noun rule), then what changed and any match left untouched (quoted text, identifiers). If no rule matched, say that plainly - an empty pass is a valid outcome.
 
 ### Content
 
@@ -54,7 +54,7 @@ After editing, report one line per rule that matched: rule number, what changed,
         1. A plain literal phrase exists for the idiom's meaning ("belt and braces" becomes "redundant safeguards" or "two independent checks").
         2. The idiom is niche (a general reader may misparse it - "belt and braces" is British and commonly parsed as belt-or-braces), difficult to parse, or already overused in the text at hand.
       An idiom that passes both is human voice, not a tell - keep it. Rule 32 carries the same literal-phrase test for metaphor and flourish outside the word list; these two conditions are the idiom case of it.
-    - **Puffery and promotion.** "pivotal moment", "testament to", "evolving landscape", "setting the stage for", "deeply rooted", and the formulaic "Despite challenges... continues to thrive". Remove the puffery and state what happened with a file, count, or record citation.
+    - **Puffery and promotion.** "pivotal moment", "testament to", "evolving landscape", "setting the stage for", "deeply rooted", and the formulaic "Despite challenges... continues to thrive". Remove the puffery and state what happened with a file, count, or record citation when the text supports one; if the source provides no supporting facts, make a meaning-preserving rewrite instead and add nothing.
 8. **Fancy ways to say "is".** "serves as", "stands as", "boasts", "features". Say "is" or "has".
 9. **"Not just X, but Y."** State the point directly instead.
 10. **Rule of three.** Don't force ideas into groups of three. Use the natural number.
@@ -78,7 +78,7 @@ After editing, report one line per rule that matched: rule number, what changed,
 23. **Sycophantic tone.** "Great question! You're absolutely right!" Respond directly.
 
 ### Filler
-24. **Filler phrases.** "In order to" becomes "To". "Due to the fact that" becomes "Because". Delete "It is important to note that". Fork additions: delete "essentially" (it hedges without adding; the plain sentence carries the claim alone); delete "basically", "actually", "simply", "it's worth noting", "keep in mind", "note that", "needless to say", "at the end of the day", and "when all is said and done"; delete "just" when it minimizes ("just use X", "it's just a Y") and keep it for exactness or time ("just now", "just the two of them").
+24. **Filler phrases.** "In order to" becomes "To". "Due to the fact that" becomes "Because". Delete "It is important to note that". Fork additions: delete "essentially" (it hedges without adding; the plain sentence carries the claim alone); delete "basically", "actually", "it's worth noting", "keep in mind", "note that", "needless to say", "at the end of the day", and "when all is said and done"; delete "simply" only when it adds no meaning (keep substantive uses such as "simply connected", where removing it changes the claim); delete "just" when it minimizes ("just use X", "it's just a Y") and keep it for exactness or time ("just now", "just the two of them").
 25. **Excessive hedging.** "could potentially possibly be argued that it might" becomes "may".
 26. **Generic conclusions.** "The future looks bright." State specific plans or facts.
 
@@ -88,10 +88,10 @@ After editing, report one line per rule that matched: rule number, what changed,
 
 ### Grouping nouns (fork)
 
-- **"set" without grounding.** Never say "the set of X". Name the members plus count plus location: "the 3 options above", "decisions D001-D003", "terms in GLOSSARY.md: A, B". When membership is open, say so: "open list so far: A, B; missing: what would close it". Internal mechanics that already carry the name ("reference set", "working set") keep it.
-- **"canonical".** Ban unless it names its source: which file and record is the source, and when and by whom it was approved. When no source exists, drop the word.
+- **"set" without grounding.** Never say "the set of X". Name the members plus count plus location: "the 3 options above", "decisions D001-D003", "terms in GLOSSARY.md: A, B". Exception: when membership is already clear from context but the members cannot be enumerated or counted, a precise description of the coverage is enough. When membership is open, say so: "open list so far: A, B; missing: what would close it". Internal mechanics that already carry the name ("reference set", "working set") keep it.
+- **"canonical".** When it refers to an approved record, keep it only if it names its source: which file and record is the source, and when and by whom it was approved; when no source exists, drop the word. When it carries a specific technical meaning (a canonical form or normal form in mathematics, a canonical name in an API or standard), keep it.
 - **"placeholder" as a grouping.** List what is known, state what is missing, and name what settles it: "validators so far: A; missing: B, settled by T004". Never present a placeholder as a pick in an options table or a decision record.
-- **"flow" without ordered steps.** Never use "flow" as a noun for behavior that has no ordered steps. Name the steps with actor, action, and location: "payment steps: 1. client organization pays (billing.ts:40), 2. platform deducts fee, 3. freelancer payout". For call order, say "call chain" and spell it out. For user journeys, say "user steps" with screens and actions. When steps are unknown, mark the list open. Protocol proper nouns ("PKCE flow", "OAuth flow") keep their standard name once, then expand to steps. As a verb, say "continue to" or "proceed to", never "flow into".
+- **"flow" without ordered steps.** This rule applies to process descriptions only; physical-flow uses are exempt - literal movement ("coolant flowing into the pump") and rates ("flow rate"). Never use "flow" as a noun for behavior that has no ordered steps. Name the steps with actor, action, and location: "payment steps: 1. client organization pays (billing.ts:40), 2. platform deducts fee, 3. freelancer payout". For call order, say "call chain" and spell it out. For user journeys, say "user steps" with screens and actions. When steps are unknown, mark the list open. Protocol proper nouns ("PKCE flow", "OAuth flow") keep their standard name once, then expand to steps. As a verb for behavior or transitions, say "continue to" or "proceed to" instead of "flow into"; literal physical movement keeps "flow into".
 
 ### Plain speech
 

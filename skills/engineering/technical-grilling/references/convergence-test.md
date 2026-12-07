@@ -43,11 +43,14 @@ The user owns the resolution.
 
 ### 4. Format compliance
 
-Is the new content under the format caps that govern it? The `Txxx`
-record template (`references/recording-decisions.md`) defines the
-record caps, and the round format is upstream `grilling`'s; the
-convergence check verifies the new content sits under the cap the
-governing format requires.
+Is the new content under the format limits that govern it? The only
+field-level size cap in either record template is the `Txxx` `Driver`
+limit of one to two sentences (`references/recording-decisions.md`).
+The `Dxxx` template and the `Normalized Requirement` and `Constraints`
+fields define no size cap; judge them by checks 1 and 2 instead. Round
+size - at most 3 questions per round, from upstream `grilling` - is a
+separate rule verified by the "more than 3 questions" diverge mode
+below, not by this check.
 
 ### 5. Cross-record consistency
 

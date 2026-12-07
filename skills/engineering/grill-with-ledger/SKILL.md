@@ -17,6 +17,7 @@ If any of the three is missing or cannot be loaded, stop before the first questi
 ## When to Use
 
 - You want to stress-test a plan, decision, or idea and leave a durable decision record on disk when the interview ends.
+- When user input would clarify the request, invoke ask-questions.
 
 ## When Not to Use
 

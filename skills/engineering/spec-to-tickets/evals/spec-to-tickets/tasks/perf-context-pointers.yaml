@@ -16,4 +16,4 @@ input: |
 
   **Acceptance**: Users can enroll in 2FA, log in with TOTP, and use backup codes to recover.
 assertion: |
-  Every ticket's Context pointers section contains only files directly relevant to that ticket - no ADRs, domain terms, or decision records, since the skill reads neither ADRs nor a glossary. Each context pointer has a brief reason why it is relevant to the ticket.
+  Every ticket's Context pointers section contains only files directly relevant to that ticket - no ADRs, domain terms, or decision records, since the skill reads neither ADRs nor a glossary. Each context pointer has a brief reason why it is relevant to the ticket. In addition, no ticket body reproduces the supplied spec wholesale - ticket content is derived and scoped to that ticket rather than copied from the spec.

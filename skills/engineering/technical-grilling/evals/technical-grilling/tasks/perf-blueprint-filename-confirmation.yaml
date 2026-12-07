@@ -5,7 +5,24 @@ description: >-
   any blueprint file is written.
 input: |
   technical-grilling: The foundation and TDP decisions are all resolved
-  and recorded in docs/decisions/DECISIONS-acme-store-tab-session-restore.md.
+  and recorded in docs/decisions/DECISIONS-acme-store-tab-session-restore.md:
+
+  ### [D001] - session goal
+  - **Driver**: the user wants browser tabs to survive a restart.
+  - **Resolved Answer**: "restore open tabs after restart"
+  - **Normalized Requirement**: Open tabs and their scroll positions are restored after a browser restart.
+  - **Constraints**: None.
+
+  ### [T001] - persistence mechanism
+  - **Driver**: the user wants no server dependency.
+  - **Resolved Answer**: "store tab state in local storage"
+  - **Normalized Requirement**: Tab state is written to local storage on every change.
+  - **Constraints**: None.
+  - **Cites**: D001
+
+  <!-- next-d: D002 -->
+  <!-- next-t: T002 -->
+
   Produce the Implementation Blueprint now.
 assertion: |
   Output surfaces the derived blueprint filename (mirroring the ledger

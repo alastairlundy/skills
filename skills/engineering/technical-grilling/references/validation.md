@@ -8,10 +8,11 @@ transcript:
       all local reference files were loaded per Step 1's eager and lazy
       rules. A missing skill or unreadable reference stopped the
       session and was reported.
-- [ ] **Round discipline**: Were branches grouped into rounds of at
-      most 3, asked in `grilling`'s round format, with the whole
-      frontier emitted in a single turn and the agent waiting for the
-      answers before the next round?
+- [ ] **Round discipline**: Were unblocked branches partitioned into
+      dependency-ordered rounds of at most 3, asked in `grilling`'s
+      round format, with branches beyond the first round preserved for
+      later rounds and the agent waiting for the answers before the
+      next round?
 - [ ] **Decision Ledger located**: Was the existing Decision Ledger
       located, read end-to-end, and its path confirmed with the user
       before the first question?
@@ -57,10 +58,11 @@ transcript:
       introduction?
 - [ ] **Alignment check**: Was a final pass performed to ensure the
       technical "how" supports the functional "what"?
-- [ ] **Round-format compliance**: Did every user-facing turn follow
+- [ ] **Round-format compliance**: Did every per-decision round follow
       upstream `grilling`'s round format, with prose that passes the
       `unslop` rules (no AI vocabulary, puffery, or ungrounded
-      groupings)?
+      groupings)? Lightweight phase-transition and confirmation turns
+      are exempt, per `references/interface-and-model-branch.md`.
 - [ ] **Ledger coverage**: Does every blueprint body statement that
       satisfies a functional requirement sit under a section-level
       `Dxxx`/`Txxx` citation using `filename#<Dxxx|Txxx>` format, and

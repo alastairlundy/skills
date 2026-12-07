@@ -37,7 +37,7 @@ The grilling skills in this repo become addons: they depend on upstream by invok
 
 - The grilling addons do not work without the upstream skills installed.
 - The docs-audit workflow that only `repo-docs` provided has no replacement.
-- `technical-grilling` becomes user-invoked, so its trigger and perf eval tasks are retired; user-invoked skills do not compete for model routing, and that coverage disappears.
+- `technical-grilling` becomes user-invoked, so its trigger and routing eval tasks are retired and that coverage disappears; user-invoked skills do not compete for model routing. The reworked suite retains four performance tasks: Gate B redirect, blueprint filename confirmation, convergence inventory, and decision-capture approval.
 
 **Mitigations**
 

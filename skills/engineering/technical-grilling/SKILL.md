@@ -114,9 +114,12 @@ clear; if ambiguous, ask one clarifying question. The default is
 
 ### Step 4: Hand off the interview
 
-Run the interview per `grilling`: build the design tree, compute the
-frontier, ask the whole frontier in one round in the `❓/➡️` format, and
-wait for the answers. Order concept and terminology branches first.
+Run the interview per `grilling`: build the design tree and compute
+the frontier, then partition the unblocked branches into
+dependency-ordered rounds of at most 3 questions in the `❓/➡️` format.
+Ask the first round and wait for the answers; branches beyond the
+first round stay queued for later rounds. Order concept and
+terminology branches first within that ordering.
 `domain-modeling` captures glossary terms and ADRs as they resolve;
 `decision-capture` runs the approval turn and appends each record.
 
