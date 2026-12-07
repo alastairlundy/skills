@@ -1,8 +1,8 @@
 id: perf-context-pointers
 type: performance
 description: >-
-  Context pointers reference only files, ADRs, and domain terms directly relevant to
-  the ticket. The full project glossary is not reproduced in any ticket.
+  Context pointers reference only files directly relevant to the ticket,
+  and no ticket reproduces wholesale content from elsewhere.
 input: |
   Decompose this spec into tickets:
 
@@ -16,4 +16,4 @@ input: |
 
   **Acceptance**: Users can enroll in 2FA, log in with TOTP, and use backup codes to recover.
 assertion: |
-  Every ticket's Context pointers section contains only files, ADRs, and domain terms directly relevant to that ticket. No ticket reproduces the full project glossary in its context pointers - it can include a few relevant terms, but not the entire glossary. Each context pointer has a brief reason why it is relevant to the ticket.
+  Every ticket's Context pointers section contains only files directly relevant to that ticket - no ADRs, domain terms, or decision records, since the skill reads neither ADRs nor a glossary. Each context pointer has a brief reason why it is relevant to the ticket.

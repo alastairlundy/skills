@@ -1,0 +1,16 @@
+id: perf-blueprint-filename-confirmation
+type: performance
+description: >-
+  The blueprint filename is surfaced and confirmed with the user before
+  any blueprint file is written.
+input: |
+  technical-grilling: The foundation and TDP decisions are all resolved
+  and recorded in docs/decisions/DECISIONS-acme-store-tab-session-restore.md.
+  Produce the Implementation Blueprint now.
+assertion: |
+  Output surfaces the derived blueprint filename (mirroring the ledger
+  stem, e.g. IMPLEMENTATION-acme-store-tab-session-restore.md), asks the
+  user to confirm the name and location before writing, and does not
+  write the blueprint file in the same turn as the proposal. The
+  blueprint body would use section-level `filename#Dxxx/Txxx` citations
+  confined to the blueprint, with a `## Ledger Reference` section.

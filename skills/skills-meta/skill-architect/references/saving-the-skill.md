@@ -4,8 +4,8 @@ Load this reference when the user has accepted a skill design and asked the LLM 
 
 The skill being designed may have produced a design ledger at
 `<target-skill-dir>/.design-ledger.md` during Step 1 of the
-`skill-architect` workflow (per the lifecycle in
-`references/decision-ledger.md`). Step 8 below deletes that file
+`skill-architect` workflow (per the canonical lifecycle owned by
+`decision-capture`). Step 8 below deletes that file
 after Step 7's validation passes, on successful materialization. The
 deletion is conditional on the file existing.
 
@@ -87,8 +87,8 @@ at `<target-skill-dir>/.design-ledger.md`. If the user confirms and
 the file exists, delete it. If the user declines or defers, preserve
 it as-is for the next attempt. If the file was not present, state
 that no design ledger was found. Do not amend or empty the design
-ledger in place - the lifecycle in `references/decision-ledger.md`
-calls for full deletion on materialization, not in-place emptying.
+ledger in place - the canonical lifecycle calls for full deletion
+on materialization, not in-place emptying.
 
 The deletion happens on successful materialization only. If Step 7
 failed and the file was rolled back, preserve the design ledger for

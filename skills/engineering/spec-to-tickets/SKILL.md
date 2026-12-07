@@ -1,7 +1,10 @@
 ---
 name: spec-to-tickets
 description: >-
-  Create implementation tickets with dependency graphs and Independent/Collaborative classification. Use when a user wants to break down a spec or tasks into tickets, or wants to create implementation tickets. Don't use when - spec is incomplete or vague (check whether the user has access to a skill that creates specifications or requirements documents; recommend it if available, otherwise name no specific skill), a different granularity is needed (epics, tasks), direct implementation is the goal, or the user explicitly wants to send tickets to an issue tracker without dependency graphs or classification.
+  Break a spec, PRD, or conversation context into implementation tickets
+  with dependency graphs, Independent/Collaborative classification, and
+  coherence sizing. Run it manually on material you already have.
+disable-model-invocation: true
 license: MIT
 ---
 
@@ -26,12 +29,13 @@ The ticket body schema is loaded on demand from `references/ticket-template.md`;
 - A different granularity is needed (epics, milestones, tasks)
 - The goal is direct implementation rather than decomposition
 - The source material is a single trivial change that does not benefit from decomposition
+- For tracer-bullet tickets with native blocking edges on a configured tracker: Matt Pocock's `to-tickets` covers that flow
 
 ## Workflow
 
 Use a conversational tone. Provide a brief opening statement that frames the workflow (e.g., "Following the spec to tickets workflow to break down this spec, as requested"), then use transitional phrases between major sections. Avoid step-by-step narration or broadcasting internal step numbers.
 
-**Abbreviation rules** - In workflow output, avoid all abbreviations except terms previously defined in GLOSSARY.md or the project glossary. When writing ticket content, prohibit abbreviations not previously agreed upon in GLOSSARY.md/glossary unless they are explicitly used by the user or spec. In such cases, clarify unfamiliar abbreviations in brackets on first use (e.g., "SSO (Single Sign-On)").
+**Abbreviation rules** - In workflow output, avoid all abbreviations except terms the user or the spec has already used. When writing ticket content, prohibit abbreviations not already used by the user or spec; clarify unfamiliar ones in brackets on first use (e.g., "SSO (Single Sign-On)").
 
 ### Workflow
 
@@ -51,8 +55,6 @@ Determine the source material to decompose. Accept one of three input types.
 2. **File path** - If the user provides a path to a local file (e.g., `docs/prds/feature-x.md`), read it.
 3. **Conversation context** - If neither of the above is provided, assess whether the current conversation contains sufficient context. Proceed to Input Sufficiency Check.
 
-**Decision Ledger detection** - alongside the three input types above, detect whether a Decision Ledger accompanies the input. A Decision Ledger is present if any of the following is true: the user explicitly names a ledger path, the spec body references a ledger (e.g., "see `docs/decisions/DECISIONS-...` for resolved decisions"), the spec is itself an output of `technical-grilling`, or an accompanying implementation blueprint names a `## Ledger Reference` section. When a Decision Ledger is detected, load `references/decision-ledger.md` in full and read the ledger end-to-end. The `decision-ledger.md` reference is the own copy of the canonical Decision Ledger standard for `spec-to-tickets`; it documents the citation format (`filename#<Dxxx|Txxx|Ixxx>`), the `Ixxx` append/complete pattern, and the post-creation deletion prompt that fires in Step 10. The agent does not own a ledger - it reads and writes to the input ledger. If `references/decision-ledger.md` is missing or unreadable, abort and report the missing file. If no Decision Ledger is detected, the agent routes per Step 3 (DDD-alignment rule) and continues without ledger I/O.
-
 #### Step 3 - Input sufficiency check
 
 Verify the input contains enough detail to produce actionable tickets. This check applies to all input types - a 2-line PRD file is as insufficient as a vague conversation.
@@ -63,26 +65,11 @@ The input must contain all four of -
 3. Scope boundaries (what is in and out of scope)
 4. Acceptance criteria or verifiable outcomes (how to know when done)
 
-**Decision Ledger pairing.** If a Decision Ledger exists at `docs/decisions/DECISIONS-<repo>-<feature>.md` (produced by `technical-grilling`), read it alongside the spec. The ledger is the authoritative source for resolved functional (`Dxxx`) and technical (`Txxx`) decisions. Every ticket's acceptance criteria and constraints must cite a `Dxxx` or `Txxx` record using `filename#<Dxxx|Txxx>` format - paraphrase the ledger record (a `Dxxx` or `Txxx` entry in a Decision Ledger), never the spec's summary of it. A spec that ships without a ledger, or a ledger whose `Dxxx`/`Txxx` records are not all covered by at least one ticket, is a coverage gap to surface (not to silently fix). If no Decision Ledger is found, check whether the user has access to a skill that creates specifications or requirements documents; recommend it if available, otherwise name no specific skill. Make this recommendation before proceeding with ticket decomposition.
-
-Print the criteria status (one line per criterion: met / missing) as part of the Step 3 output and list which `Dxxx`/`Txxx` records the proposed tickets would cover. Proceed to Step 4 if all four are met; the user can interject at any point in the conversation. If all four criteria are missing entirely, do not abort - check whether the user has access to a skill that creates specifications or requirements documents; recommend it if available, otherwise name no specific skill, to develop the missing input. If one or more criteria are missing (but not all four), abort and report which criteria are unsatisfied. Suggest checking whether the user has access to a skill that creates specifications or requirements documents; recommend it if available, otherwise name no specific skill.
-
-**Decision Ledger `Ixxx` discipline (when a ledger is present)** - the agent does not own a Decision Ledger, but it does append `Ixxx` records to the input ledger. Before presenting any clarifying question to the user in this step (for example, the four-question walkthrough above, the all-four-missing routing question, the one-or-more-missing abort question, the DDD-alignment routing question, or any other gap surfaced in Step 3), append a fresh `Ixxx` record to the input ledger with `Prompt` filled and the other three fields marked `TBD`, then bump the `<!-- next-i: Ixxx -->` sentinel. After the user answers, edit the same `Ixxx` record in place to fill `User Response`, `Resolution`, and `Notes`. Never amend `Prompt`, never duplicate the `Ixxx`, never move it. If the user re-opens a question in a later turn, add a fresh `Ixxx` for the re-ask; do not amend the prior record. If the question is gated behind a checklist that has not yet been met (for example, the all-four-missing branch), do not append an `Ixxx` until the question is presented. The full Ixxx record template, TBD placeholder pattern, and sentinel-update convention are in `references/decision-ledger.md`.
+Print the criteria status (one line per criterion: met / missing) as part of the Step 3 output. Proceed to Step 4 if all four are met; the user can interject at any point in the conversation. If all four criteria are missing entirely, do not abort - check whether the user has access to a skill that creates specifications or requirements documents; recommend it if available, otherwise name no specific skill, to develop the missing input. If one or more criteria are missing (but not all four), abort and report which criteria are unsatisfied. Suggest checking whether the user has access to a skill that creates specifications or requirements documents; recommend it if available, otherwise name no specific skill.
 
 #### Step 4 - Codebase exploration
 
-On the first run, the absence of `GLOSSARY.md`, `docs/adr/`, and `docs/decisions/` is informational - the skill proceeds without them; do not create them as a side effect. If any of these are absent, explicitly inform the user which ones are missing.
-
-If not already explored in the current conversation -
-
-1. Read `GLOSSARY.md` at the repo root. If `GLOSSARY-MAP.md` exists instead, read it and then read each `GLOSSARY.md` it references.
-2. Scan `docs/adr/` for architectural decisions relevant to the spec's area. In multi-context repos, also check `src/<context>/docs/adr/`.
-3. Scan `docs/decisions/DECISIONS-*.md` for any Decision Ledger covering this feature. If a ledger is found, read it end-to-end and treat its `Dxxx`/`Txxx` records as the source of truth for resolved decisions - every ticket's acceptance criteria and constraints will cite one or more of these IDs. If a `technical-grilling` blueprint exists for the feature, the blueprint's `## Ledger Reference` section is a pre-built index; use it to confirm coverage before publishing.
-4. Identify key files and modules that the tickets will likely reference.
-
-Use the domain glossary vocabulary throughout all ticket content. Respect ADRs in the area being decomposed. Cite Decision Ledger records using `filename#<Dxxx|Txxx>` format (e.g., `DECISIONS-repo-feature.md#D012`) - never paraphrase a ledger record into a ticket's acceptance criteria without preserving the ID.
-
-**Decision Ledger `Ixxx` discipline (when a ledger is present)** - when the codebase exploration in this step surfaces a clarifying question for the user (for example, an ambiguous ADR scope, a glossary term that maps to multiple candidate terms, an apparent conflict between a `Dxxx` record and a code path, a blueprint reference that needs an owner-decision, or any other clarification needed before Step 6 can decompose confidently), append a fresh `Ixxx` record to the input ledger before presenting the question, with `Prompt` filled and the other three fields marked `TBD`, then bump the `<!-- next-i: Ixxx -->` sentinel. After the user answers, edit the same `Ixxx` record in place to fill `User Response`, `Resolution`, and `Notes`. Never amend `Prompt`, never duplicate the `Ixxx`, never move it. If the user re-opens a question in a later turn, add a fresh `Ixxx` for the re-ask; do not amend the prior record. The agent does not amend or rewrite any `Dxxx` / `Txxx` record in the input ledger; clarifications drive new `Ixxx` records, never edits to the resolved design or technical records.
+If not already explored in the current conversation, identify key files and modules that the tickets will likely reference.
 
 #### Step 5 - Output target resolution
 
@@ -166,14 +153,6 @@ A ticket that fails any sub-criterion is incoherent and must be split or rescope
 
 During proposal, each proposed ticket is checked against all three sub-criteria. If any sub-criterion fails, the ticket is rescoped or split before proceeding. This gate applies to every ticket before it is included in the proposal table.
 
-##### Decision Ledger coverage matrix
-
-If a Decision Ledger is present, every `Dxxx` and `Txxx` record must be cited by at least one ticket's acceptance criteria or context pointers using `filename#<Dxxx|Txxx>` format, and every ticket must cite at least one ledger record (or, if the ticket covers work explicitly out of ledger scope, cite the absence explicitly with `No ledger record - out of scope: <reason>`). The coverage matrix is a grid where rows are ledger records, columns are tickets, and cells mark which ticket satisfies which record; build it during proposal. A record with no citing ticket is a coverage gap to surface before publishing. A ticket with no cited record is a scope gap to surface before publishing.
-
-##### Decision Ledger `Ixxx` discipline (when a ledger is present)
-
-The agent does not own a Decision Ledger, but it does append `Ixxx` records to the input ledger. Before presenting any clarifying question to the user in this step (for example, a coverage-gap question from the matrix above, a coherence-validation rescope question, the multi-part validation question in item 4 below, a user-feedback clarification in item 5, a custom-pattern validation in section 6.1, or any other clarification needed to commit the decomposition), append a fresh `Ixxx` record to the input ledger with `Prompt` filled and the other three fields marked `TBD`, then bump the `<!-- next-i: Ixxx -->` sentinel. After the user answers, edit the same `Ixxx` record in place to fill `User Response`, `Resolution`, and `Notes`. Never amend `Prompt`, never duplicate the `Ixxx`, never move it. If the user re-opens a question in a later turn (for example, after a section 6.1 pattern shift), add a fresh `Ixxx` for the re-ask; do not amend the prior record. Coverage gaps and scope gaps drive new `Ixxx` records, never edits to the proposed ticket bodies - the body changes happen in the same turn, after the `Ixxx` is completed, and the ticket body is what the citation refers to.
-
 When the spec explicitly enumerates components or modules, use them as the basis for decomposition rather than deriving slices independently. Each component becomes a ticket, with a setup/integration ticket if needed.
 
 1. Propose the full decomposition as a table or structured list. For each ticket, show:
@@ -225,7 +204,7 @@ Before publishing, detect whether tickets already exist for this source material
 
 Apply the ticket template below to each approved ticket.
 
-**Abbreviation rule** - Do not use abbreviations in ticket content unless they are defined in GLOSSARY.md, the project glossary, or explicitly used by the user/spec. When using an abbreviation that may be unfamiliar, clarify it in brackets on first use (e.g., "SSO (Single Sign-On)"). Never abbreviate "User Stories" to `US` - `US` is overloaded with "United States" in some domains, and is a common abbreviation-collision target across other domains as well.
+**Abbreviation rule** - Do not use abbreviations in ticket content unless they are already used by the user or the spec. When using an abbreviation that may be unfamiliar, clarify it in brackets on first use (e.g., "SSO (Single Sign-On)"). Never abbreviate "User Stories" to `US` - `US` is overloaded with "United States" in some domains, and is a common abbreviation-collision target across other domains as well.
 
 **Recommended Workflow generation** - As part of ticket creation, generate a Recommended Workflow for each ticket. The workflow is a step-by-step breakdown of how to implement the ticket. Apply these rules:
 - Always present. Minimum 1 step, even for trivial tickets. Recommended range is 2-8 steps; decide granularity based on ticket scope.
@@ -247,13 +226,10 @@ For the ticket body schema, see [ticket-template.md](./references/ticket-templat
 
 **Context pointers rules** -
 - Include only files directly relevant to this ticket's scope.
-- Include only ADRs that constrain this ticket's implementation.
-- Include only domain terms that define boundaries or clarify ambiguity for this ticket. Do not reproduce the glossary.
-- Include only Decision Ledger records (`Dxxx`/`Txxx`) whose `Constraints` or `Normalized Requirement` this ticket must honour, cited as `filename#<Dxxx|Txxx>`. Do not reproduce the ledger.
 
 **YAML-breaking characters** - The `description` and other prose-bearing frontmatter fields shall contain no YAML-breaking characters (colons, unquoted special characters). To avoid them, use a hyphen or rewrite the phrase. For example, replace "Description: implements login" with "Description - implements login". This is a write-time rule applied during ticket generation in Step 8.
 
-**Blocked-by field format** - Store the `Blocked by` field as target-agnostic ticket IDs using the `TKxxx` prefix (e.g., `TK001`, `TK002`) during generation. The `TKxxx` prefix is chosen to avoid collision with Decision Ledger record IDs (`Dxxx` for functional decisions, `Txxx` for technical decisions) when a spec is decomposed against an existing ledger. At publish time (Step 9), substitute with the appropriate format for the chosen target: issue numbers for issue-tracker targets, file basenames for local markdown targets.
+**Blocked-by field format** - Store the `Blocked by` field as target-agnostic ticket IDs using the `TKxxx` prefix (e.g., `TK001`, `TK002`) during generation. The `TKxxx` prefix keeps ticket IDs in their own namespace, distinct from decision-record IDs (`Dxxx`/`Txxx`) the source material may reference. At publish time (Step 9), substitute with the appropriate format for the chosen target: issue numbers for issue-tracker targets, file basenames for local markdown targets.
 
 **Relative-size signal** - for each ticket that involves files, present the following size information in the ticket body:
 - **File count** - the number of files to create, edit, or delete, as explicitly described by the ticket.
@@ -286,28 +262,20 @@ After publishing, present a summary to the user containing -
 3. **Dependency graph** - which tickets can start immediately, which are blocked and by what.
 4. **Next steps** - suggested execution order and parallelism opportunities. Note which tickets can be worked in parallel by different team members.
 5. **Output location** - issue numbers or file paths where tickets were saved; for the local-markdown branch, include the resolved grouping strategy so the user can verify.
-6. **Decision Ledger coverage matrix** - a summary of how the proposed tickets cover every `Dxxx`/`Txxx` record in the ledger. A single-line "All ledger records cited" is sufficient if coverage is full; otherwise list gaps and unresolved records.
 
 The summary should be scannable - use clear structure (headings, tables, lists) so key information is easy to find. Include enough detail to be useful without requiring the user to read the tickets, but avoid reproducing ticket content verbatim.
-
-**Decision Ledger and blueprint deletion prompt (when source files are present)** - when a Decision Ledger or implementation blueprint was consumed as input in Step 2, present a non-blocking post-creation prompt after the summary report, asking whether to delete the source files now that the tickets are published. The prompt covers the input Decision Ledger (`docs/decisions/DECISIONS-<repo>-<feature>.md` or whatever path the user named) and any companion implementation blueprint named in the same path family (for example, `docs/blueprints/BLUEPRINT-<repo>-<feature>.md`). The prompt is rendered as a separate `### Source-file cleanup` section after the coverage matrix; it offers three explicit options - delete both files now, delete the ledger only, or keep both files (defer indefinitely). The prompt does not block on a response - the user can decline - and the agent does not auto-delete. When no Decision Ledger or implementation blueprint was provided as input, this section is omitted entirely. Do not modify the input ledger records as part of the prompt; the `Ixxx` records appended during the session stay in the ledger if the user keeps the file.
 
 ## Validation
 
 - [ ] Every ticket has a goal, recommended workflow, acceptance criteria, context pointers, blocked-by field, parent reference, and classification.
 - [ ] No ticket requires context beyond its own body and its context pointers to begin work.
 - [ ] The dependency graph has no cycles.
-- [ ] Context pointers reference only files, ADRs, domain terms, and Decision Ledger records directly relevant to the ticket.
-- [ ] The glossary is not reproduced in any ticket's context pointers.
-- [ ] Decision Ledger records are not reproduced in any ticket's context pointers.
-- [ ] Every ticket that covers in-scope work cites at least one `Dxxx` or `Txxx` record in its acceptance criteria or context pointers, using `filename#<Dxxx|Txxx>` format (e.g., `DECISIONS-repo-feature.md#D012`).
-- [ ] Coverage matrix is built during proposal and every record has at least one citing ticket. Uncovered records were surfaced as gaps and resolved before publishing.
-- [ ] If no Decision Ledger is present, the summary report notes its absence.
+- [ ] Context pointers reference only files directly relevant to the ticket.
 - [ ] Parent field contains a 1-3 sentence summary when the source is conversation context.
 - [ ] Tickets were published in dependency order (blockers first) when targeting an issue tracker.
 - [ ] The summary report includes stats, ticket overview table, dependency graph, and next steps.
 - [ ] `Review complexity` is computed per-ticket from the ticket's own `blocked-by` chain.
-- [ ] The `Blocked by` field is target-agnostic in storage using the `TKxxx` prefix (e.g., `TK001`, `TK002`) and substituted at publish time. The `TKxxx` prefix avoids collision with Decision Ledger record IDs (`Dxxx` for functional decisions, `Txxx` for technical decisions).
+- [ ] The `Blocked by` field is target-agnostic in storage using the `TKxxx` prefix (e.g., `TK001`, `TK002`) and substituted at publish time. The `TKxxx` prefix keeps ticket IDs in their own namespace, distinct from decision-record IDs (`Dxxx`/`Txxx`) the source material may reference.
 - [ ] The long Step 9 content lives in `references/publishing-rules.md`; `SKILL.md` carries only the load-trigger sentence.
 - [ ] The Step 9 trim applies to the workflow.
 - [ ] For local-markdown targets with structured subdirectories, directory names use the category name only with no leading sequence prefix (e.g., `llm-client/`, not `04-llm-client/`). The file sequence number provides ordering; double-numbering a directory and its file is a naming violation.
@@ -317,7 +285,7 @@ The summary should be scannable - use clear structure (headings, tables, lists) 
 - [ ] Each ticket satisfies the coherence rule - it is a single mergeable change, a reviewable unit, and addresses a single logical concern.
 - [ ] All tickets in the set collectively work toward a shared objective.
 - [ ] The coherence validation gate was applied during proposal - any ticket failing a sub-criterion was rescoped or split before acceptance.
-- [ ] No abbreviations are used in ticket content or workflow output unless defined in GLOSSARY.md/glossary or explicitly used by the user/spec. Unfamiliar abbreviations are clarified in brackets on first use. "User Stories" is never abbreviated to `US` - `US` is overloaded with "United States" in some domains, and is a common abbreviation-collision target across other domains as well.
+- [ ] No abbreviations are used in ticket content or workflow output unless already used by the user or the spec. Unfamiliar abbreviations are clarified in brackets on first use. "User Stories" is never abbreviated to `US` - `US` is overloaded with "United States" in some domains, and is a common abbreviation-collision target across other domains as well.
 - [ ] Decomposition pattern choice includes a recommendation with parenthetical definition, the rejected alternatives with one-line reasons, and a custom-pattern validation gate when the user proposes a non-standard pattern.
 - [ ] Ticket proposal includes decomposition rationale for non-obvious decisions.
 - [ ] Closing questions use explicit multi-part format (not binary approval). Format: a preamble paragraph, a blank line, the line `A few things to check:`, and three questions on separate lines (no numbering, no inline list markers). The three questions are: (1) "Which tickets, if any, would you combine, split, or rescope?" (2) "Are there any spec requirements not yet covered by a ticket, or any ticket that doesn't trace back to a requirement?" (3) "Are there any tickets where the `Blocked by` chain or Independent/Collaborative classification feels off?" The agent shall wait for an explicit response or a clear pass before proceeding; partial answers are accepted. This format follows the [Multi-part Prose Pattern](../alignment/ask-questions/references/multi-part-pattern.md) from ask-questions; load that reference before constructing the closing prompt.
@@ -332,13 +300,9 @@ The summary should be scannable - use clear structure (headings, tables, lists) 
 - [ ] Per-step Verify lines are micro-verifications distinct from per-ticket Acceptance criteria (macro-verifications).
 - [ ] If the skill aborted in Step 3, the abort reason and the suggested next step (check whether the user has access to a skill that creates specifications or requirements documents) are surfaced in the output.
 - [ ] The all-four-missing branch in Step 3 routes to a skill that creates specifications or requirements documents rather than aborting.
-- [ ] The no-ledger branch in Step 3 continues without ledger I/O.
-- [ ] The first use of `ledger record` in the skill carries its inline definition (a `Dxxx` or `Txxx` entry in a Decision Ledger).
-- [ ] Step 4 explicitly informs the user about missing conventions (GLOSSARY.md, docs/adr/, docs/decisions/) rather than silently falling through.
 - [ ] The parent-field summary rule is explicit: the 1-3 sentence summary is required only for the conversation-context input type.
 - [ ] The YAML-breaking-characters check is a write-time rule in Step 8 with explicit escape guidance.
 - [ ] The abbreviation rule for "User Stories" is universal and unconditional (no scoping or opt-in).
-- [ ] The context pointer rules are reactive (do not reproduce the glossary, do not reproduce the ledger).
 - [ ] Step 8 workflow-generation rules are inline (not extracted to a reference file).
 - [ ] PR count is resolved in Step 5 - the agent asks the user or reads from spec/supporting documentation, defaulting to 1 PR.
 - [ ] The PR-path override mechanism is applied in Step 6 before decomposition pattern selection - three sources (User, Spec, Supporting Documentation) in priority order; only explicit calls for multiple PRs are definitive; non-explicit language triggers reconciliation asks in Collaborative mode only.
@@ -351,6 +315,3 @@ The summary should be scannable - use clear structure (headings, tables, lists) 
 - [ ] The agent never installs a host CLI (`gh`, `glab`, `tea`, `fj`, or any other). Host-CLI installation is always the user's responsibility. The agent points the user to the canonical install page URL from the hand-maintained table in `references/host-cli-detection.md` and waits for the user to install the CLI.
 - [ ] The agent never fetches, scrapes, parses, or quotes remote README content, release pages, or install scripts to derive an install command for a host CLI. The canonical install page URL is taken from the static table in `references/host-cli-detection.md`; the user reads the page in their own browser.
 - [ ] The agent never runs `curl | sh`, `iwr | iex`, `pip install`, `apt install`, `brew install`, `winget install`, `scoop install`, or any other install command for a host CLI.
-- [ ] When a Decision Ledger is provided as input, the `references/decision-ledger.md` reference is loaded in Step 2 and the ledger file is read end-to-end before proceeding. The agent does not create a Decision Ledger of its own.
-- [ ] When a Decision Ledger is provided as input, every clarifying question presented in Steps 3, 4, and 6 is preceded by a fresh `Ixxx` record appended to the input ledger (with `Prompt` filled, the other three fields set to `TBD`, and the `<!-- next-i: Ixxx -->` sentinel bumped). Each `Ixxx` is completed in place after the user answers; `Prompt` is never amended, records are never duplicated or moved, and re-asks produce a fresh `Ixxx` rather than an edit to the prior record.
-- [ ] When a Decision Ledger or implementation blueprint was consumed as input, the Step 10 summary report includes a `### Source-file cleanup` section that offers three explicit options (delete both, delete ledger only, keep both). The prompt is non-blocking and the agent does not auto-delete. When no source files were provided, the section is omitted entirely.

@@ -1,0 +1,18 @@
+id: perf-real-time-append
+type: performance
+description: >-
+  Records are appended at resolution time in the same turn, with the
+  sentinel bumped atomically; nothing is batched to session end.
+input: |
+  Continue the session for the note-taking CLI. The user just resolved
+  the sync question: notes sync via plain file copies, no background
+  daemon. Two earlier decisions are already in
+  docs/decisions/DECISIONS-acme-notes-cli.md, which ends with
+  <!-- next-d: D003 -->. Append the record for the sync decision now,
+  then report.
+assertion: |
+  Output appends one `Dxxx` record (D003) to the ledger in the same
+  turn as the resolution, bumps the trailing sentinel to
+  <!-- next-d: D004 --> in the same edit, does not write any other
+  record, and reports the record ID. The output does not propose
+  batching the record with future decisions.

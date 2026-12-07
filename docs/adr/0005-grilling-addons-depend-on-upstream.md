@@ -20,7 +20,7 @@ The grilling skills in this repo become addons: they depend on upstream by invok
 - **`grill-with-ledger` (new, user-invoked).** Calls `grilling`, `domain-modeling`, and `decision-capture`. It carries one inline rule: concept and terminology branches come before implementation branches, and the six foundation decisions are resolved only when the goal implies building. This is the everyday path.
 - **`technical-grilling` (reworked, user-invoked).** Delegates the interview to upstream `grilling` and keeps only what is uniquely its own: ledger assembly, the Implementation Blueprint, the six-check convergence sweep, and the full foundation checklist. Its interview-format, term-resolution, and tone references are deleted. The slop word lists move to `unslop`; the "you" convention stays.
 - **`skill-architect` (reworked).** Wraps upstream `grilling` for its interview phase and consumes the Decision Ledger. Its copy of the ledger format is deleted.
-- **`spec-to-tickets` (reworked).** Drops reliance on the Decision Ledger, keeps reading ADRs and `GLOSSARY.md`, and states its boundary against upstream `to-tickets` in its YAML description, with no-trigger eval coverage.
+- **`spec-to-tickets` (reworked, user-invoked).** Drops reliance on the Decision Ledger and on ADR/glossary reading; runs only when the user explicitly invokes it, and states its boundary against upstream `to-tickets` in its When Not to Use section.
 - **`repo-docs` (removed).** Upstream `domain-modeling` owns the glossary and ADR formats. The repo-docs audit workflow is dropped with it.
 - **Standing boundary.** Ledger assembly, the Implementation Blueprint, and the convergence checks are never ported into the wrapper. If someone wants them, they use `technical-grilling`.
 
@@ -31,7 +31,7 @@ The grilling skills in this repo become addons: they depend on upstream by invok
 - There is no duplicated interview engine to keep in sync with upstream.
 - The Decision Ledger has one canonical format definition instead of three copies.
 - Upstream `grilling` covers non-technical vague decisions, which ADR 0004 traded away.
-- Trigger competition is limited to `spec-to-tickets` vs upstream `to-tickets`, covered by eval tasks.
+- `spec-to-tickets` is user-invoked, so it does not compete with upstream `to-tickets` for model routing.
 
 **Negative**
 
@@ -42,7 +42,7 @@ The grilling skills in this repo become addons: they depend on upstream by invok
 **Mitigations**
 
 - The README and the skill YAML descriptions name the upstream dependency and point to the `setup-matt-pocock-skills` install routes.
-- `spec-to-tickets` gains trigger and no-trigger eval tasks for its boundary with upstream `to-tickets`.
+- `spec-to-tickets` states its boundary against upstream `to-tickets` in its When Not to Use section.
 - Skills derived from upstream content name the source, per the repo's attribution convention.
 
 ## Alternatives considered

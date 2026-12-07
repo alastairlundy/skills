@@ -9,7 +9,7 @@ parent: <spec reference>
 ---
 ```
 
-**blocked_by reference format:** The `Blocked by` field is stored as target-agnostic ticket IDs using the `TKxxx` prefix (e.g., `TK001`, `TK002`) during generation. The `TKxxx` prefix is chosen to avoid collision with Decision Ledger record IDs (`Dxxx` for functional decisions, `Txxx` for technical decisions) when a spec is decomposed against an existing ledger. At publish time, these are substituted with the appropriate format for the chosen target (issue numbers for issue-tracker targets, file basenames for local markdown targets).
+**blocked_by reference format:** The `Blocked by` field is stored as target-agnostic ticket IDs using the `TKxxx` prefix (e.g., `TK001`, `TK002`) during generation. The `TKxxx` prefix keeps ticket IDs in their own namespace, distinct from decision-record IDs (`Dxxx`/`Txxx`) the source material may reference. At publish time, these are substituted with the appropriate format for the chosen target (issue numbers for issue-tracker targets, file basenames for local markdown targets).
 
 ## Goal
 
@@ -82,18 +82,6 @@ Verify: <verification check or N/A>
 ##### Files
 
 <key files to examine or modify, with brief notes on why they're relevant>
-
-##### ADRs
-
-<relevant architectural decisions by reference>
-
-##### Domain terms
-
-<terms from GLOSSARY.md that help understand this ticket's scope and boundaries - include enough to prevent confusion, but do not reproduce the glossary>
-
-##### Ledger records
-
-<`Dxxx`/`Txxx` records this ticket's acceptance criteria and constraints must honour, cited as `filename#<Dxxx|Txxx>` - do not reproduce the ledger record body, only the ID and a brief note on why it is relevant>
 
 ## Acceptance criteria
 

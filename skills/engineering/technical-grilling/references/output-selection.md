@@ -18,8 +18,8 @@ consumer selection.
   `IMPLEMENTATION-acme-store-tab-session-restore.md`). The
   `<repo>-<feature>` stem is feature-based and indicative of the
   work the ledger deals with. If no ledger file exists yet, derive
-  the stem with the ledger path rules in
-  `references/decision-ledger.md` (working repository directory
+  the stem with the ledger path rules in the canonical format owned
+  by `decision-capture` (working repository directory
   name + kebab-case topic slug from the goal record). The default
   location is the repo root. Never use a bare `IMPLEMENTATION.md`,
   a date stamp, or an issue number as the stem.

@@ -1,0 +1,6 @@
+name: grill-with-ledger
+description: >-
+  Evaluates the grill-with-ledger wrapper on explicit invocation: the
+  three skills are read before the first round, the missing-skill stop
+  rule fires, the foundation rule orders concept branches first, and the
+  six foundation decisions open only when the goal implies building.

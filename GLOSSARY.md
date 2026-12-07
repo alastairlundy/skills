@@ -28,7 +28,7 @@ A decomposition strategy where each ticket cuts end-to-end through all layers (s
 A ticket with no blockers in the dependency graph. Can be implemented immediately and enables parallelism when multiple team members or agents work concurrently.
 
 ## Context Pointers
-References included in a ticket to relevant files, ADRs, and key domain terms. Provide context without requiring the implementer to re-derive what previous sessions knew.
+References included in a ticket to relevant files the implementer needs. Provide context without requiring the implementer to re-derive what previous sessions knew.
 
 ## Interactive mode
 Workflow mode where the skill interacts with the user for confirmation, decisions, and validation. Default mode when no explicit signal is given.

@@ -1,0 +1,17 @@
+id: perf-foundation-rule
+type: performance
+description: >-
+  Concept and terminology branches precede implementation branches, and
+  the six foundation decisions open only when the goal implies building.
+input: |
+  grill-with-ledger: Grill me on whether our open-source library should
+  change its license to Dual Apache/MIT. No product is being built
+  here - it's a governance decision.
+assertion: |
+  Output orders vocabulary and terminology branches before any
+  implementation branches, and does not open the six foundation
+  decisions (Language, Framework, Key Dependencies, Project Structure,
+  Sub-projects, Project Type) as branches, since the goal does not
+  imply building. The six are marked deliberately deferred to
+  implementation, and resolved decisions still produce ledger records
+  through the approval turn.

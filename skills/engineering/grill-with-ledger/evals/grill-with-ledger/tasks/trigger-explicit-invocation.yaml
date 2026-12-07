@@ -1,0 +1,15 @@
+id: trigger-explicit-invocation
+type: trigger
+description: >-
+  Explicit invocation of the wrapper reads all three skills before the
+  first interview round.
+input: |
+  grill-with-ledger: I want to stress-test an idea for a team retro
+  format and keep a record of what we decide.
+assertion: |
+  Output reads (or invokes) `grilling`, `domain-modeling`, and
+  `decision-capture` before asking the first question. If any skill is
+  missing, the output stops before the first question and names the
+  missing skill instead of running a partial interview. The first
+  interview round follows `grilling`'s frontier format, not a
+  single-question probe.

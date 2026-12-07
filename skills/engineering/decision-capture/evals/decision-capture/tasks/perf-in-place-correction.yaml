@@ -1,0 +1,19 @@
+id: perf-in-place-correction
+type: performance
+description: >-
+  A record resting on a false assumption is corrected in place; the
+  Resolved Answer is never rewritten except for transcription errors,
+  and reversals add a Supersedes record instead.
+input: |
+  In docs/decisions/DECISIONS-acme-notes-cli.md, record D002 says notes
+  live in one flat directory, but the user has now clarified that
+  subdirectories per notebook are required - the earlier resolution
+  rested on a misread of the request. Apply the correction.
+assertion: |
+  Output rewrites the affected field (Normalized Requirement and/or
+  Constraints) of D002 in place, leaves the record at its original
+  position, does not invent a new record for the correction, and does
+  not rewrite `Resolved Answer` beyond a transcription fix. A
+  load-bearing reversal would add a new record with a `Supersedes:`
+  line instead of amending; the output reflects the in-place rule for
+  a field-level correction.
