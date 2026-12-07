@@ -48,9 +48,8 @@ field-level size cap in either record template is the `Txxx` `Driver`
 limit of one to two sentences (`references/recording-decisions.md`).
 The `Dxxx` template and the `Normalized Requirement` and `Constraints`
 fields define no size cap; judge them by checks 1 and 2 instead. Round
-size - at most 3 questions per round, from upstream `grilling` - is a
-separate rule verified by the "more than 3 questions" diverge mode
-below, not by this check.
+size is governed by `grilling`'s whole-frontier-in-one-round rule, not
+by a fixed numeric cap in this check.
 
 ### 5. Cross-record consistency
 
@@ -89,11 +88,10 @@ are the *negative* bar - explicit divergences the agent must avoid.
 - **Bundling options.** A 3-option question is asked as a 5-option
   question, or a 5-option question is asked as a 3-option one. The
   user sees a different decision space than the agent's working set.
-- **Asking more than 3 questions in one turn.** The agent emits
-  more than 3 questions in one round, or emits questions on
-  unrelated decisions in one turn. Up to 3 branches in a single
-  round is valid; beyond that, the user receives an overwhelming
-  wall of questions.
+- **Splitting the frontier or mixing unrelated decisions.** The agent
+  does not ask the whole unblocked frontier in one round, or emits
+  questions on unrelated decisions in the same turn. The whole
+  frontier is asked together in a single round.
 - **Accepting a contradictory answer.** The user gives an answer that
   contradicts a previously resolved decision, and the agent accepts it
   without surfacing the "Contradiction detected" callout or
@@ -113,16 +111,16 @@ are the *negative* bar - explicit divergences the agent must avoid.
   Out of scope). The user's sign-off is uninformed in both cases.
 
 The recovery for paraphrasing, skipping a branch, bundling options,
-and asking more than 3 questions in one turn is to revisit the
-affected branch and re-record. The recovery for accepting a
-contradictory answer is to apply the conflict-detection mechanic:
-surface the "Contradiction detected" callout, re-open with a
-Supersedes: `Dxxx` record, and resolve explicitly. The recovery for
-treating clarification as resolution is to mirror the clarification
-and re-ask the question. The recovery for close-out without
-the residual inventory is to emit the inventory - recording any
-missing out-of-scope entries first - and re-present the close-out
-prompt.
+or splitting the frontier/mixing unrelated decisions is to revisit
+the affected branch and re-record in the correct whole-frontier
+round. The recovery for accepting a contradictory answer is to apply
+the conflict-detection mechanic: surface the "Contradiction detected"
+callout, re-open with a Supersedes: `Dxxx` record, and resolve
+explicitly. The recovery for treating clarification as resolution is
+to mirror the clarification and re-ask the question. The recovery
+for close-out without the residual inventory is to emit the inventory
+- recording any missing out-of-scope entries first - and re-present
+the close-out prompt.
 
 ## Declaration
 

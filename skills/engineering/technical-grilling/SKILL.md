@@ -114,12 +114,10 @@ clear; if ambiguous, ask one clarifying question. The default is
 
 ### Step 4: Hand off the interview
 
-Run the interview per `grilling`: build the design tree and compute
-the frontier, then partition the unblocked branches into
-dependency-ordered rounds of at most 3 questions in the `❓/➡️` format.
-Ask the first round and wait for the answers; branches beyond the
-first round stay queued for later rounds. Order concept and
-terminology branches first within that ordering.
+Run the interview per `grilling`: build the design tree, compute the
+frontier, ask the whole frontier in one round in the `❓/➡️` format,
+and wait for the answers. Order concept and terminology branches
+first.
 `domain-modeling` captures glossary terms and ADRs as they resolve;
 `decision-capture` runs the approval turn and appends each record.
 
@@ -154,11 +152,11 @@ Load `references/coverage-sweep.md` and run the minimum sweep: walk
 every spec section and functional requirement (or named goal-record
 area when no spec exists) and every implementation-ambiguity taxonomy
 category, mapping each to a planned branch or an explicit out-of-scope
-entry. The unblocked planned branches are the TDPs. Surface them in
-dependency-ordered rounds of at most 3 and resolve them in `grilling`'s
-round format. Never use "TDP" with the user; branch titles use the
-`Txxx` ID, and each record is appended through `decision-capture` using
-the template in `references/recording-decisions.md`.
+entry. The unblocked planned branches are the TDPs. Surface them in the
+whole frontier in one round and resolve them in `grilling`'s round
+format. Never use "TDP" with the user; branch titles use the `Txxx`
+ID, and each record is appended through `decision-capture` using the
+template in `references/recording-decisions.md`.
 
 **Interface & model branch (optional).** Load
 `references/interface-and-model-branch.md` before asking it.

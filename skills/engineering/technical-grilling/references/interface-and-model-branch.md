@@ -21,8 +21,8 @@ one:
 - **Per-decision questions.** These are asked in `grilling`'s round
   format: number each question, word it so "yes" accepts the
   recommendation, and give the recommended answer on a `➡️` line.
-  Group unblocked per-decision questions into rounds of at most 3 and
-  wait for the answers before the next round.
+  Ask the whole frontier of unblocked per-decision questions in one
+  round and wait for the answers.
 
 A turn carries exactly one round: its questions are asked together in
 one message and answered together before the next turn.
@@ -58,8 +58,8 @@ as Deferred and in the blueprint's Deferrals section
 ## The three phases (sequential, not nested)
 
 Once a phase transitions, do not interleave its decisions back into a
-later phase. Within a phase, group unblocked decisions into rounds of
-at most 3, asked in `grilling`'s round format.
+later phase. Within a phase, ask the whole frontier of unblocked
+decisions in one round, asked in `grilling`'s round format.
 
 ### Phase 1: Architectural Separation
 
@@ -81,14 +81,14 @@ transitions. Do not advance without confirmation.
 
 Identify conflicts where two plausible sources claim authority for the
 same functionality or data. With 0 conflicts, go to the transition
-prompt; with 1-3, resolve them in rounds of at most 3. When all
-conflicts are resolved (or none were found), ask *"Ready to move to
-the type loop?"* The user confirms or revises before the phase
-transitions. Do not advance without confirmation.
+prompt; if there are conflicts, resolve the whole frontier of them in
+one round. When all conflicts are resolved (or none were found), ask
+*"Ready to move to the type loop?"* The user confirms or revises before
+the phase transitions. Do not advance without confirmation.
 
 ### Phase 3: Detailed Definition (Type Loop)
 
-Introduce types in rounds of at most 3 per turn. For each type, present
+Introduce the whole frontier of type decisions in one round. For each type, present
 the type's full signature, fields or properties, and a 1-2 sentence
 rationale in the recommendation.
 
@@ -97,13 +97,13 @@ rationale in the recommendation.
    introduce types individually. Both branches are per-decision
    questions in `grilling`'s round format.
    - **Carve-out branch**: introduce the abstract type plus its
-     variants as a family in the abstract type's turn. Present the
+     variants as a family in that round. Present the
      variant names as a bulleted list in alphabetical order, then ask
      the meta-question: *"Would you like to expand any of these
      variants? If so, which ones?"*. Do not pre-emptively enumerate
      every variant's fields and properties.
-   - **Individual branch**: introduce types in rounds of at most 3 per
-     turn with no carve-out.
+   - **Individual branch**: introduce the whole frontier of types in
+     one round with no carve-out.
    - The carve-out does not apply to languages whose type systems lack
      closed sum types or sealed class hierarchies (for example, Go,
      Haskell, OCaml).
@@ -118,6 +118,7 @@ rationale in the recommendation.
 
 A "decision" in this loop is either the introduction of a new named
 type or the expansion of one previously named variant in a
-discriminated-union family. At most 3 types per turn - one round,
-each type its own numbered question - and no unrelated decisions in
-the same turn. Do not fold multiple types into a single question.
+discriminated-union family. Ask the whole frontier of type decisions in
+one round; each type (or expansion) is its own numbered question, and
+no unrelated decisions appear in the same round. Do not fold multiple
+types into a single question.
