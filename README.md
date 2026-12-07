@@ -18,7 +18,7 @@ Pick the skills you want, and which coding agents you want to install them on.
 
 Install each dependency where it lives:
 
-- `grilling` and `domain-modeling` (from `mattpocock/skills`): run `npx skills@latest add mattpocock/skills` (the skills.sh installer), or use the `setup-matt-pocock-skills` skill from that repo.
+- `grilling` and `domain-modeling` (from `mattpocock/skills`): run `npx skills@latest add mattpocock/skills` (the skills.sh installer).
 - `decision-capture` (ships in this repo): run `npx skills@latest add alastairlundy/skills` from [Quickstart](#quickstart) and pick it.
 
 ## Skills
