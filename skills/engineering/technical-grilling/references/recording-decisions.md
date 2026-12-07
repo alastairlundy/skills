@@ -31,10 +31,12 @@ record to the ledger using this template:
   Decision that ignores a cited constraint is a silent loss; do not
   cite a record unless the answer actually honours it. The `Cites`
   field semantics are unchanged from the prior Txxx template.
-- The real-time appending rule still applies: append the record in
-  the same turn the user resolves the decision, before asking the
-  next question. See the record format owned by `decision-capture`
-  for the rule.
+- The real-time appending rule still applies: write the record only
+  in the same turn the user approves the draft, and before asking the
+  next question. Do not append on the resolution turn alone - per
+  `decision-capture`'s approval requirement, a pick without an approval
+  turn is an unresolved branch, not a resolved decision. See the
+  record format owned by `decision-capture` for the rule.
 - **Echo the record in the same turn.** The append is not silent:
   after the write, restate the record's `Normalized Requirement` and
   `Constraints` verbatim to the user in a single short callout (for

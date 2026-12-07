@@ -14,7 +14,12 @@ npx skills@latest add alastairlundy/skills
 Pick the skills you want, and which coding agents you want to install them on. 
 
 ### Dependence on Matt Pocock's skills 
-The grilling addons depend on [Matt Pocock's Skills](https://github.com/mattpocock/skills/): `grill-with-ledger` reads his `grilling` and `domain-modeling` skills, so install those first (via `setup-matt-pocock-skills` or the skills.sh installer). Everything else in this repo works on its own.
+`grill-with-ledger`, `technical-grilling`, and `skill-architect` each read three skills: `grilling` and `domain-modeling` from [Matt Pocock's Skills](https://github.com/mattpocock/skills/) and this repo's `decision-capture`. Each stops before the first question, naming the missing skill, if any of the three cannot be loaded - none runs a partial session. `architecture-survey` hands its picked candidate to `technical-grilling`, so it inherits the same requirement.
+
+Install each dependency where it lives:
+
+- `grilling` and `domain-modeling` (from `mattpocock/skills`): run `npx skills@latest add mattpocock/skills` (the skills.sh installer), or use the `setup-matt-pocock-skills` skill from that repo.
+- `decision-capture` (ships in this repo): run `npx skills@latest add alastairlundy/skills` from [Quickstart](#quickstart) and pick it.
 
 ## Skills
 
