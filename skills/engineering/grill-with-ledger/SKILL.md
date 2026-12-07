@@ -17,7 +17,7 @@ If any of the three is missing or cannot be loaded, stop before the first questi
 ## When to Use
 
 - You want to stress-test a plan, decision, or idea and leave a durable decision record on disk when the interview ends.
-- When user input would clarify the request, invoke ask-questions.
+- When user input would clarify the request, invoke ask-questions; see `Interview precedence over ask-questions` below for how the interview overrides its rules.
 
 ## When Not to Use
 
@@ -28,6 +28,13 @@ If any of the three is missing or cannot be loaded, stop before the first questi
 
 In this skill, "you" and "your" inside a backticked template, a fenced code block, or a user-facing prompt always refer to the user, not the LLM.
 Agent instructions use imperative verbs.
+
+## Interview precedence over `ask-questions`
+
+`grilling` runs the interview, not `ask-questions`. Where their rules conflict inside an interview round, this skill's interview rules take precedence. Outside the interview, `ask-questions` applies unchanged. This includes a discrete clarification before the first round or after the session ends.
+
+- **Gate 1 (Real Decision precondition).** `ask-questions` Gate 1 fails when the user has not narrowed the space to 2-4 options, and its default is to proceed without asking. During the interview, keep open-ended frontier questions even without such a narrowed set. The interview stress-tests a plan, decision, or idea. Its questions are not discrete choices. Outside the interview, apply Gate 1 and its default behavior.
+- **One question at a time.** `ask-questions` requires one question per tool call and, on the prose path, one question at a time. During the interview, the frontier rule in Workflow step 2 takes precedence. Ask the whole frontier in one round, with multiple questions at once, then wait for the answers. Outside the interview, keep the one-question-at-a-time rule.
 
 ## Foundation rule
 
@@ -50,5 +57,7 @@ Order the design tree concept-first:
 - [ ] All three skills were read before the first round; a missing skill stopped the session with its install route named.
 - [ ] Concept and terminology branches preceded implementation branches.
 - [ ] The six foundation decisions opened only when the goal implies building; otherwise they were recorded as deliberately deferred.
+- [ ] Interview rounds kept open-ended frontier questions despite Gate 1's narrowed-set requirement, and asked multiple questions at once per the precedence rule.
+- [ ] Outside the interview, `ask-questions` kept its default behavior and one-question-at-a-time rule.
 - [ ] Every resolved decision produced a ledger record that passed its approval turn.
 - [ ] No Implementation Blueprint, convergence test, or coverage sweep ran; those belong to `technical-grilling`.
