@@ -3,9 +3,10 @@ name: grill-with-ledger
 description: >-
   A relentless interview to sharpen a plan, decision, or idea, which
   records each resolved decision into a Decision Ledger as we go,
-  alongside glossary terms and ADRs. Requires upstream grilling and
-  domain-modeling from mattpocock/skills (install:
-  npx skills@latest add mattpocock/skills).
+  alongside glossary terms and ADRs.
+compatibility: >-
+  Requires upstream grilling and domain-modeling from mattpocock/skills
+  (install: npx skills@latest add mattpocock/skills).
 disable-model-invocation: true
 license: MIT
 ---

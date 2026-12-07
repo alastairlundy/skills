@@ -1,7 +1,10 @@
 ---
 name: skill-architect
 description: >-
-  Guides users through the design, refinement, and deterministic translation of a new agent skill. The design follows established agent-skill conventions. Use when creating or designing a new skill. Do not use when making minor tweaks to existing skills. Requires upstream grilling and domain-modeling from mattpocock/skills (install: npx skills@latest add mattpocock/skills).
+  Guides users through the design, refinement, and deterministic translation of a new agent skill. The design follows established agent-skill conventions. Use when creating or designing a new skill. Do not use when making minor tweaks to existing skills.
+compatibility: >-
+  Requires upstream grilling and domain-modeling from mattpocock/skills
+  (install: npx skills@latest add mattpocock/skills).
 license: MIT
 ---
 

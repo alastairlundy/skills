@@ -41,7 +41,7 @@ The grilling skills in this repo become addons: they depend on upstream by invok
 
 **Mitigations**
 
-- The README and the skill YAML descriptions name the upstream dependency and point to the `npx skills@latest add mattpocock/skills` install route.
+- The README and the skill YAML frontmatter `compatibility` field name the upstream dependency and point to the `npx skills@latest add mattpocock/skills` install route.
 - `spec-to-tickets` states its boundary against upstream `to-tickets` in its When Not to Use section.
 - Skills derived from upstream content name the source, per the repo's attribution convention.
 
