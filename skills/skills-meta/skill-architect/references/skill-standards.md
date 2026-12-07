@@ -31,7 +31,7 @@ A `SKILL.md` file must contain a specific set of structural elements. This is th
 - The file begins with a level-1 heading (`# <Skill Name>`) matching the `name` field in the frontmatter.
 - The file has YAML frontmatter delimited by `---` lines containing exactly these keys:
   - `name` - short, slug-style identifier.
-  - `description` - written using YAML block-fold syntax (`>-`); describes what the skill does and when to use it.
+  - `description` - written using YAML block-fold syntax (`>-`); one sentence stating what the skill does, followed by a `Use when [ABC].` sentence and a `Don't use when [DEF].` sentence (the trigger-sentence format).
   - `license: MIT` - present verbatim.
 - The body has these four sections in this order: **When to Use**, **When Not to Use**, **Workflow**, **Validation**.
 - The "When to Use" section is a bulleted list (not prose).
@@ -41,6 +41,8 @@ A `SKILL.md` file must contain a specific set of structural elements. This is th
 
 - Missing frontmatter, missing any of the four required sections, or sections in the wrong order.
 - `description` written as a plain string or a folded-but-misquoted block (must use `>-`).
+- `description` missing the `Use when [ABC].` sentence or the `Don't use when [DEF].` sentence.
+- `description` filled with explanatory prose (how the skill works, why it exists, restating the body) instead of the trigger sentences.
 - "When to Use" written as a single paragraph or as numbered steps instead of bullets.
 - "When Not to Use" missing, or written as a vague "use other skills instead" sentence.
 
