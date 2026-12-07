@@ -7,3 +7,13 @@ description: >-
   close-out, and record keeping through decision-capture. Trigger and
   routing tasks from the model-invoked era were retired with the rework
   (design ledger D002).
+skill: technical-grilling
+version: "1.0"
+
+config:
+  trials_per_task: 1
+  timeout_seconds: 120
+  executor: copilot-sdk
+
+tasks:
+  - "tasks/*.yaml"
