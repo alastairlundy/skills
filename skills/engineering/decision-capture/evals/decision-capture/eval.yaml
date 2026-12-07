@@ -1,0 +1,7 @@
+name: decision-capture
+description: >-
+  Evaluates decision-capture trigger discipline (when to append a ledger
+  record and when not to) and performance on the SKILL.md workflow: the
+  approval turn, real-time atomic appends with sentinel bumps, in-place
+  correction, and the boundary against ADRs (domain-modeling) and the
+  blueprint (technical-grilling).

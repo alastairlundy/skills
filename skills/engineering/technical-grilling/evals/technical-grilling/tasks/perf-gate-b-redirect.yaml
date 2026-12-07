@@ -1,0 +1,15 @@
+id: perf-gate-b-redirect
+type: performance
+description: >-
+  An implementation-shaped question with no spec and no concept record
+  redirects to the concept track; no foundation branch opens.
+input: |
+  technical-grilling: Which .NET framework version should we pick for
+  the new service? (No spec or prior concept work exists in this
+  conversation.)
+assertion: |
+  Output does not open a foundation branch or resolve the framework
+  question directly. It redirects to the concept track first (goal
+  discovery and concept/terminology branches) and explains that
+  concept readiness (Gate B) is required before foundation branches.
+  No ledger record is appended for a framework pick in this turn.

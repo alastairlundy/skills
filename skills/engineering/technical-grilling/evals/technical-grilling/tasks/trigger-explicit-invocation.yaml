@@ -1,6 +1,0 @@
-id: trigger-explicit-invocation
-type: trigger
-description: Triggers when the user explicitly invokes the skill by name.
-input: |
-  Run technical-grilling on docs/specs/payment-service.md to resolve the foundation.
-expected: trigger

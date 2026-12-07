@@ -36,7 +36,7 @@ A banned word is not banned inside quoted text, a proper noun, or a named API/co
 
 ### Step 3: Report
 
-After editing, report one line per rule that matched: rule number, what changed, and any match left untouched (quoted text, identifiers). If no rule matched, say that plainly - an empty pass is a valid outcome.
+After editing, report one line per rule that matched: the rule number, or the rule's name for fork additions that carry no number (for example a grouping-noun rule), then what changed and any match left untouched (quoted text, identifiers). If no rule matched, say that plainly - an empty pass is a valid outcome.
 
 ### Content
 
@@ -45,7 +45,7 @@ After editing, report one line per rule that matched: rule number, what changed,
 
 ### Language
 
-7. **AI vocabulary.** Additionally, crucial, delve, enduring, enhance, fostering, garner, interplay, intricate, landscape (abstract), pivotal, showcase, tapestry (abstract), testament, underscore, vibrant, empowering, deep dive, streamline. Replace with plain words.
+7. **AI vocabulary.** Additionally, crucial, comprehensive, delve, enduring, enhance, fostering, garner, groundbreaking, interplay, intricate, landscape (abstract), nestled, pivotal, renowned, robust, seamless, showcase, stunning, tapestry (abstract), testament, underscore, vibrant, empowering, deep dive, streamline. Replace with plain words.
 
     Fork note - local additions with no rule numbers of their own, so upstream rule numbers never collide. On an upstream sync, keep upstream's list and re-apply what is marked fork below.
 
@@ -54,6 +54,7 @@ After editing, report one line per rule that matched: rule number, what changed,
         1. A plain literal phrase exists for the idiom's meaning ("belt and braces" becomes "redundant safeguards" or "two independent checks").
         2. The idiom is niche (a general reader may misparse it - "belt and braces" is British and commonly parsed as belt-or-braces), difficult to parse, or already overused in the text at hand.
       An idiom that passes both is human voice, not a tell - keep it. Rule 32 carries the same literal-phrase test for metaphor and flourish outside the word list; these two conditions are the idiom case of it.
+    - **Puffery and promotion.** "pivotal moment", "testament to", "evolving landscape", "setting the stage for", "deeply rooted", and the formulaic "Despite challenges... continues to thrive". Remove the puffery and state what happened with a file, count, or record citation when the text supports one; if the source provides no supporting facts, make a meaning-preserving rewrite instead and add nothing.
 8. **Fancy ways to say "is".** "serves as", "stands as", "boasts", "features". Say "is" or "has".
 9. **"Not just X, but Y."** State the point directly instead.
 10. **Rule of three.** Don't force ideas into groups of three. Use the natural number.
@@ -77,13 +78,20 @@ After editing, report one line per rule that matched: rule number, what changed,
 23. **Sycophantic tone.** "Great question! You're absolutely right!" Respond directly.
 
 ### Filler
-24. **Filler phrases.** "In order to" becomes "To". "Due to the fact that" becomes "Because". Delete "It is important to note that". Fork addition: delete "essentially" (it hedges without adding; the plain sentence carries the claim alone).
+24. **Filler phrases.** "In order to" becomes "To". "Due to the fact that" becomes "Because". Delete "It is important to note that". Fork additions: delete "essentially", "basically", "at the end of the day", and "when all is said and done" only when the phrase adds no meaning; keep the phrase when removing it would change the claim, a qualification, or timing. "Essentially" usually hedges without adding; the plain sentence carries the claim alone. Also delete "actually", "it's worth noting", "keep in mind", "note that", and "needless to say". Delete "simply" only when it adds no meaning (keep substantive uses such as "simply connected", where removing it changes the claim); delete "just" when it minimizes ("just use X", "it's just a Y") and keep it for exactness or time ("just now", "just the two of them").
 25. **Excessive hedging.** "could potentially possibly be argued that it might" becomes "may".
 26. **Generic conclusions.** "The future looks bright." State specific plans or facts.
 
 ### Jargon
 
 27. **Abstract metaphor nouns.** Substrate (base), wedge, wedge in (add), vector (way, method), locus, vantage, nexus, primitive as a noun, harness as a metaphor, surface as in "API surface", bedrock, scaffolding as a metaphor, modality, paradigm, gold-plating (more than the job needs), ratchet as a metaphor (the mechanism's real name, or a limit that only tightens), evacuate for moving code (move out), endgame (the last phase), north star, flywheel. These usually have a plainer concrete word. Pick the concrete word.
+
+### Grouping nouns (fork)
+
+- **"set" without grounding.** Never say "the set of X" when membership is ungrounded. When the source grounds its membership (for example, an explicit platform list), retain "set". When the source supplies missing detail, name the members plus count plus location: "the 3 options above", "decisions D001-D003", "terms in GLOSSARY.md: A, B". When membership is already clear from context but the members cannot be enumerated or counted, a precise description of the coverage is enough. When membership is open, say so: "open list so far: A, B; missing: what would close it". Internal mechanics that already carry the name ("reference set", "working set") keep it.
+- **"canonical".** When it refers to an approved record and the source details are available, name them: which file and record is the source, and when and by whom it was approved. For a non-substantive rewrite, a meaning-preserving replacement is allowed without adding approver or date details that are absent from the target. When the source details are unavailable, make a meaning-preserving rewrite or keep the original wording; do not drop the word if it distinguishes an authoritative decision from other decisions. When it carries a specific technical meaning (a canonical form or normal form in mathematics, a canonical name in an API or standard), keep it.
+- **"placeholder" as a grouping.** List what is known, state what is missing, and name what settles it: "validators so far: A; missing: B, settled by T004". Never present a placeholder as a pick in an options table or a decision record.
+- **"flow" without ordered steps.** This rule applies to process descriptions only; physical-flow uses are exempt - literal movement ("coolant flowing into the pump") and rates ("flow rate"). Never use "flow" as a noun for behavior that has no ordered steps. Name the steps with actor, action, and location: "payment steps: 1. client organization pays (billing.ts:40), 2. platform deducts fee, 3. freelancer payout". For call order, say "call chain" and spell it out. For user journeys, say "user steps" with screens and actions. When steps are unknown in a process description, keep the original wording or make a meaning-preserving rewrite; do not invent an open-list marker when the source supplies no steps. Protocol proper nouns ("PKCE flow", "OAuth flow") keep their standard name. Expand a protocol name to steps when the source supplies them. When the source supplies no steps, keep the name alone and add no expansion or open list. As a verb for behavior or transitions, say "continue to" or "proceed to" instead of "flow into"; literal physical movement keeps "flow into".
 
 ### Plain speech
 
@@ -104,4 +112,6 @@ After editing, report one line per rule that matched: rule number, what changed,
 - [ ] The report lists every matched rule with a change or an explicit untouched note; a pass with no matches is reported as empty rather than skipped silently.
 - [ ] Sparing-list words (bare, so, leg) were rewritten only when repeated in one passage or used in their named misuse; single correct uses survive.
 - [ ] Idioms were replaced with the literal phrase only when niche, difficult to parse, or overused; common idioms survive.
+- [ ] Grouping-noun matches (set, canonical, placeholder, flow) followed their rules: set, placeholder, and flow were rewritten only where the source supplied missing detail, and "set" was retained when the source grounded its membership (for example, an explicit platform list); grounded uses and internal mechanics kept their names; canonical wording changes permitted by the canonical rule were allowed even when the source added no details.
+- [ ] Standard protocol names without source steps were kept, and canonical uses without source details kept or restated their distinction.
 - [ ] The attribution header names the upstream skill, author, license, and fork-point commit SHA.

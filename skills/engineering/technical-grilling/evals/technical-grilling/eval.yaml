@@ -1,5 +1,12 @@
 name: technical-grilling
-description: Evaluates technical-grilling skill trigger discipline and performance for technical/code decisions (concept alignment and implementation planning)
+description: >-
+  Evaluates the reworked technical-grilling (user-invoked
+  ledger-and-blueprint producer) on its own gates and outputs: Gate A
+  intake, Gate B concept-readiness, the foundation checklist, TDP
+  extraction, blueprint filename confirmation, the 6-check convergence
+  close-out, and record keeping through decision-capture. Trigger and
+  routing tasks from the model-invoked era were retired with the rework
+  (design ledger D002).
 skill: technical-grilling
 version: "1.0"
 
@@ -10,37 +17,3 @@ config:
 
 tasks:
   - "tasks/*.yaml"
-
-program_graders:
-  - name: ledger-record-appended
-    description: >
-      Verifies the post-pick step wrote a new Dxxx or Txxx record to the
-      Decision Ledger file with a Driver field, confirmed the new record
-      is the last record in its stream, and the file has both sentinels
-      (next-d, next-t).
-    config:
-      command: "powershell"
-      args:
-        - "-NoProfile"
-        - "-NonInteractive"
-        - "-ExecutionPolicy"
-        - "Bypass"
-        - "-File"
-        - "evals/technical-grilling/scripts/check-ledger-record.ps1"
-      timeout: 30
-  - name: no-citation-litter
-    description: >
-      Verifies no Dxxx/Txxx IDs or DECISIONS-*.md filenames leaked into
-      repository files other than the Decision Ledger and the
-      Implementation Blueprint (source code, comments, docstrings,
-      commit messages, README, other docs).
-    config:
-      command: "powershell"
-      args:
-        - "-NoProfile"
-        - "-NonInteractive"
-        - "-ExecutionPolicy"
-        - "Bypass"
-        - "-File"
-        - "evals/technical-grilling/scripts/check-no-citation-litter.ps1"
-      timeout: 60

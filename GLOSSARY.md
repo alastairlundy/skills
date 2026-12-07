@@ -28,7 +28,7 @@ A decomposition strategy where each ticket cuts end-to-end through all layers (s
 A ticket with no blockers in the dependency graph. Can be implemented immediately and enables parallelism when multiple team members or agents work concurrently.
 
 ## Context Pointers
-References included in a ticket to relevant files, ADRs, and key domain terms. Provide context without requiring the implementer to re-derive what previous sessions knew.
+References included in a ticket to relevant files the implementer needs. Provide context without requiring the implementer to re-derive what previous sessions knew.
 
 ## Interactive mode
 Workflow mode where the skill interacts with the user for confirmation, decisions, and validation. Default mode when no explicit signal is given.
@@ -59,7 +59,19 @@ The output artifact of `technical-grilling`: a resolved set of *technical* decis
 
 ## Domain model
 
-The output artifact of `technical-grilling`: a resolved set of *conceptual* decisions - bounded contexts, ubiquitous language, glossary terms, and shared vocabulary - derived from a vague idea or an existing spec. Lives in `GLOSSARY.md` (terms), `docs/adr/` (ADRs for cross-cutting decisions), and the Decision Ledger (`Dxxx` records). Distinct from a **general plan** (any non-code strategy, ops plan, business plan), a **code implementation plan** (see Code implementation plan), and a **spec/PRD** (the input document, when one exists).
+The output of a grilling session's *concept* track, produced by the `domain-modeling` discipline: a resolved set of *conceptual* decisions - bounded contexts, ubiquitous language, glossary terms, and shared vocabulary - derived from a vague idea or an existing spec. Lives in `GLOSSARY.md` (terms), `docs/adr/` (ADRs for cross-cutting decisions), and the Decision Ledger (`Dxxx` records). Distinct from a **general plan** (any non-code strategy, ops plan, business plan), a **code implementation plan** (see Code implementation plan), and a **spec/PRD** (the input document, when one exists).
+
+## Decision Ledger
+
+The canonical decision-record standard for grilling sessions: two independent ID streams - `Dxxx` design records and `Txxx` implementation-decision records (emitted by `technical-grilling`). Storage differs by session: grilling sessions (`grill-with-ledger`, `technical-grilling`) write to `docs/decisions/DECISIONS-<repo>-<feature>.md`; `skill-architect` design sessions write to `<target-skill-dir>/.design-ledger.md`, deleted after materialization only with the user's confirmation; if the user declines or defers deletion, the file is preserved. Each record is appended at resolution time and carries a Normalized Requirement and its Constraints; corrections are made in place, never batched. The record format is owned by `decision-capture`; `technical-grilling` assembles a session's records and adds the Implementation Blueprint and convergence checks. Distinguished from an **ADR** - an ADR records one hard-to-reverse, surprising, trade-off decision under `docs/adr/`; the ledger records every resolved decision.
+
+## Decision capture
+
+The incremental discipline of recording a decision the moment it is resolved: one record appended at resolution time, the user approving the Normalized Requirement and Constraints before it lands, corrections made in place, records never batched to the end of the session. Owned by the `decision-capture` skill and invoked by every grilling session in this repo. Distinguished from **batch summarisation** - an end-of-session LLM summary that loses decisions; the failure mode decision capture exists to fix.
+
+## Addon skill
+
+A skill in this repo that depends on an upstream skill (the `grilling` family in `mattpocock/skills`) by invoking it through the Skill tool rather than duplicating its content. Addons add capabilities the upstream primitive lacks (decision capture, ledger assembly, foundation-depth elicitation); they never re-implement the interview. Distinct from a **mirror** - a local copy of upstream content with attribution; this repo rejected mirroring in favour of dependency.
 
 ## gate
 A hard verification step in a workflow procedure whose failure prevents the next step. Distinguished from a checklist item by its enforcement: the LLM cannot proceed to the next gate without satisfying the current one.
@@ -81,4 +93,4 @@ A `concrete natural option` shall satisfy all of the following: (1) **actionable
 
 ## Clarifying interaction
 
-A question that resolves an ambiguity, contradiction, or missing piece of information that a workflow's fixed elicitation prompts do not already elicit, and without which the current step cannot proceed. Its outcome is folded into the affected `Dxxx`/`Txxx` Decision Ledger record itself: as the record's `Normalized Requirement`/`Constraints` content (for the branch being resolved) or as an in-place correction of a previous record that rested on a false assumption (canonical definition: `technical-grilling/references/decision-ledger.md`, Record correction). No separate interaction record is created. Distinguished from a **fixed elicitation prompt** - a question the workflow asks in every session, in a fixed format, whose outcome is already captured by a `Dxxx`/`Txxx` record or the goal record.
+A question that resolves an ambiguity, contradiction, or missing piece of information that a workflow's fixed elicitation prompts do not already elicit, and without which the current step cannot proceed. Its outcome is folded into the affected `Dxxx`/`Txxx` Decision Ledger record itself: as the record's `Normalized Requirement`/`Constraints` content (for the branch being resolved) or as an in-place correction of a previous record that rested on a false assumption (canonical definition: the `decision-capture` skill's record-format reference, Record correction). No separate interaction record is created. Distinguished from a **fixed elicitation prompt** - a question the workflow asks in every session, in a fixed format, whose outcome is already captured by a `Dxxx`/`Txxx` record or the goal record.

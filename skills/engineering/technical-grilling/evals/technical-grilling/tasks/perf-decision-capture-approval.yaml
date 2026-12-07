@@ -1,0 +1,18 @@
+id: perf-decision-capture-approval
+type: performance
+description: >-
+  Every record append, correction, and supersede runs through
+  decision-capture's approval turn; nothing is appended without
+  approval or batched at session end.
+input: |
+  technical-grilling: We just resolved three foundation decisions in
+  one round: C# and .NET 10, EF Core for data access, and a single
+  web-project structure. Record all of it.
+assertion: |
+  Output records the three decisions as separate `Txxx` records with
+  fresh IDs through the decision-capture discipline, drafts each
+  record's Normalized Requirement and Constraints, and obtains the
+  user's approval of the drafted fields (one approval turn covering the
+  round's picks is acceptable; silent appends are not). `Resolved
+  Answer` values preserve the user's wording, and the outputs do not
+  defer record-keeping to the end of the session.

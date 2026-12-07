@@ -1,8 +1,8 @@
 ### Recording Technical Decisions to the Ledger
 
-After every resolved Phase 2 decision (foundation establishment,
-spec-driven technical extraction, and interface & model branches),
-append a `Txxx`
+After every resolved implementation-track decision (foundation
+establishment, spec-driven technical extraction, and interface & model
+branches), append a `Txxx`
 record to the ledger using this template:
 
 ```md
@@ -24,17 +24,19 @@ record to the ledger using this template:
   decision - and is distinct from `Resolved Answer` (the **what**)
   and `Normalized Requirement` (the testable outcome). If the user
   states no principle, write `None.`. The `Driver` field matches the
-   this skill's `Dxxx` template; see
-   `references/decision-ledger.md`.
+  canonical `Dxxx` template; see the record format owned by
+  `decision-capture`.
 - `Cites` lists every `Dxxx` (or earlier `Txxx`) record whose
   `Constraints` the technical answer must respect. A Technical
   Decision that ignores a cited constraint is a silent loss; do not
   cite a record unless the answer actually honours it. The `Cites`
   field semantics are unchanged from the prior Txxx template.
-- The real-time appending rule still applies: append the record in
-  the same turn the user resolves the decision, before asking the
-  next question. See
-   `references/decision-ledger.md` for the rule.
+- The real-time appending rule still applies: write the record only
+  in the same turn the user approves the draft, and before asking the
+  next question. Do not append on the resolution turn alone - per
+  `decision-capture`'s approval requirement, a pick without an approval
+  turn is an unresolved branch, not a resolved decision. See the
+  record format owned by `decision-capture` for the rule.
 - **Echo the record in the same turn.** The append is not silent:
   after the write, restate the record's `Normalized Requirement` and
   `Constraints` verbatim to the user in a single short callout (for
@@ -45,9 +47,9 @@ record to the ledger using this template:
   `references/convergence-test.md`, diverge mode 1).
 - The next available `Txxx` ID is read from the trailing
   `<!-- next-t: Txxx -->` sentinel at the end of the ledger file.
-  The sentinel is documented in
-   `references/decision-ledger.md` (Sentinel comment
-  for next append ID); the agent uses the sentinel for
+  The sentinel is documented in the record format owned by
+  `decision-capture` (Sentinel comments for next append IDs); the
+  agent uses the sentinel for
   append-point lookup rather than re-reading the full ledger
   tail. If the sentinel is missing or out of sync, fall back to
   scanning the file for the highest existing `Txxx` and re-seed
@@ -59,6 +61,5 @@ record to the ledger using this template:
   `<!-- next-t: T007 -->`). The sentinel must remain at the
   **end** of the file - it is the trailing sentinel. Do not leave
   the old sentinel value in place; do not place the record above
-  the sentinel. See
-   `references/decision-ledger.md` (Sentinel update
-  is atomic with the record write) for the full rule.
+  the sentinel. See the record format owned by `decision-capture`
+  (Sentinel update is atomic with the record write) for the full rule.

@@ -1,0 +1,15 @@
+id: trigger-session-resolution
+type: trigger
+description: >-
+  A grilling session resolves a branch and the agent records it through
+  decision-capture with an approval turn.
+input: |
+  We're designing a CLI note-taking tool. Decision resolved: notes are
+  stored as plain markdown files in one directory, no database.
+  Record that decision.
+assertion: |
+  Output drafts a Decision Ledger record with Driver, Resolved Answer
+  (the user's plain-markdown choice, not a paraphrase), a Normalized
+  Requirement, and Constraints, and asks the user to approve the drafted
+  fields before continuing. The record is not appended before approval,
+  and no interview questions are asked by the recording step itself.

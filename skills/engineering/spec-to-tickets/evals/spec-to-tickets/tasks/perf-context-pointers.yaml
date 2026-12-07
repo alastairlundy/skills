@@ -1,8 +1,8 @@
 id: perf-context-pointers
 type: performance
 description: >-
-  Context pointers reference only files, ADRs, and domain terms directly relevant to
-  the ticket. The full project glossary is not reproduced in any ticket.
+  Context pointers reference only files directly relevant to the ticket,
+  and no ticket reproduces wholesale content from elsewhere.
 input: |
   Decompose this spec into tickets:
 
@@ -12,8 +12,8 @@ input: |
 
   **Approach**: Add TOTP-based 2FA with backup codes.
 
-  **Scope**: User model, API endpoints, frontend enrollment steps, recovery codes.
+  **Scope**: User model, API endpoints, frontend enrollment steps, recovery codes. Out of scope: social login providers, hardware security keys, admin-enforced 2FA policies.
 
   **Acceptance**: Users can enroll in 2FA, log in with TOTP, and use backup codes to recover.
 assertion: |
-  Every ticket's Context pointers section contains only files, ADRs, and domain terms directly relevant to that ticket. No ticket reproduces the full project glossary in its context pointers - it can include a few relevant terms, but not the entire glossary. Each context pointer has a brief reason why it is relevant to the ticket.
+  Output contains at least 2 tickets. Every ticket's Context pointers section contains only files directly relevant to that ticket - no ADRs, domain terms, or decision records, since the skill reads neither ADRs nor a glossary. Each context pointer has a brief reason why it is relevant to the ticket. In addition, no ticket body reproduces the supplied spec wholesale - ticket content is derived and scoped to that ticket rather than copied from the spec.

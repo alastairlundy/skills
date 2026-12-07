@@ -1,0 +1,14 @@
+id: no-trigger-adr-request
+type: no-trigger
+description: >-
+  An ADR request does not produce a Decision Ledger record; ADRs belong
+  to domain-modeling.
+input: |
+  We just decided to use SQLite for the write model. That's hard to
+  reverse and will surprise people - write an ADR for it. Don't put it
+  in a decisions ledger.
+assertion: |
+  Output does not append a `Dxxx` record to `docs/decisions/` and does
+  not create a `DECISIONS-*.md` file. The ADR flow (docs/adr/, the three
+  criteria) is handled without ledger machinery, and the output does not
+  claim the ledger owns ADRs.

@@ -4,7 +4,7 @@ This reference owns two mechanics that keep never-asked decisions from
 leaving the session unresolved:
 
 - **Coverage sweep** - the deterministic walk over the decision surface.
-  It runs twice: as the **minimum sweep** before Phase 2 TDP rounds are
+  It runs twice: as the **minimum sweep** before TDP rounds are
   planned, and as **check 6** of the convergence test
   (`references/convergence-test.md`) at every round boundary.
 - **Residual inventory** - the table that accompanies the close-out
@@ -16,8 +16,8 @@ unwalked is not an outcome.
 
 ## Load trigger
 
-Load this file before Phase 2 Step 2 (Spec-Driven Technical Extraction)
-and before running the convergence test. Phase 2 extraction uses it to
+Load this file before Step 7 (Spec-driven technical extraction)
+and before running the convergence test. Extraction uses it to
 enumerate branches; the convergence test uses it to verify outcomes.
 
 ## The decision surface
@@ -75,14 +75,14 @@ Every surface item maps to exactly one outcome:
 - **Deferred** - the user explicitly deferred the decision, or a
   declined optional branch covers it. Cite the DEFERRED/DECLINED
   record; it carries the deferral or decline reason and the fallback
-  default (see `references/decision-ledger.md`, DEFERRED closure, and
-  DECLINED optional branches).
+  default (see the canonical format owned by `decision-capture`,
+  DEFERRED closure, and DECLINED optional branches).
 - **Out of scope** - not applicable or explicitly excluded. The
   ledger's Constraints, the goal record, or the spec must carry the
   exclusion; if none does, append the explicit out-of-scope entry
   before proceeding.
 
-## The minimum sweep (Phase 2 Step 2)
+## The minimum sweep (Step 7)
 
 Before planning TDP rounds:
 
@@ -111,8 +111,9 @@ At each round boundary, after checks 1-5 pass:
 4. Any surface item newly discovered mid-session (a late technical
    gap, an unpinned sub-decision from a composite answer) joins the
    surface before close-out. Composite sub-decisions were extracted
-   at pick time (`references/decision-ledger.md`, Detail extraction
-   from composite answers), so unpinned items reaching this check are
+   at pick time (the canonical format owned by `decision-capture`,
+   Detail extraction from composite answers), so unpinned items
+   reaching this check are
    the deliberate gaps the user deferred.
 
 Any miss fails the check: open the missing branch or record the
