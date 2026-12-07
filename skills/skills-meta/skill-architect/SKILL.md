@@ -3,7 +3,7 @@ name: skill-architect
 description: >-
   Guides users through the design, refinement, and deterministic translation of a new agent skill. The design follows established agent-skill conventions. Use when creating or designing a new skill. Do not use when making minor tweaks to existing skills.
 compatibility: >-
-  Requires upstream grilling and domain-modeling from mattpocock/skills
+  Requires grilling and domain-modeling from mattpocock/skills
   (install: npx skills@latest add mattpocock/skills).
 license: MIT
 ---
@@ -12,7 +12,7 @@ license: MIT
 
 The Skill Architect is the design phase for creating agent skills. It
 turns "vague" user intents into deterministic execution patterns an LLM
-can run precisely. The interview is upstream `grilling`'s; record
+can run precisely. The interview is `grilling`'s (from mattpocock/skills); record
 keeping is `decision-capture`'s; this skill owns the
 deterministic-translation loop and the compliance schema.
 

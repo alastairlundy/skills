@@ -5,7 +5,7 @@ description: >-
   records each resolved decision into a Decision Ledger as we go,
   alongside glossary terms and ADRs.
 compatibility: >-
-  Requires upstream grilling and domain-modeling from mattpocock/skills
+  Requires grilling and domain-modeling from mattpocock/skills
   (install: npx skills@latest add mattpocock/skills).
 disable-model-invocation: true
 license: MIT

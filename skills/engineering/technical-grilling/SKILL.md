@@ -4,7 +4,7 @@ description: >-
   Resolves technical and code decisions: each decision gets an approval
   turn and the six foundation choices get resolved.
 compatibility: >-
-  Requires upstream grilling and domain-modeling from mattpocock/skills
+  Requires grilling and domain-modeling from mattpocock/skills
   (install: npx skills@latest add mattpocock/skills).
 disable-model-invocation: true
 license: MIT
@@ -14,7 +14,7 @@ license: MIT
 
 A structured decision-elicitation skill for technical and code
 decisions. It produces the Decision Ledger and the Implementation
-Blueprint; the interview itself is upstream `grilling`'s, and record
+Blueprint; the interview itself is `grilling`'s (from mattpocock/skills), and record
 keeping is `decision-capture`'s. This skill owns the two hard gates
 (Gate A: spec/ledger intake, Gate B: concept-readiness), the
 foundation checklist, TDP extraction, the 6-check convergence test,
@@ -33,7 +33,7 @@ and the blueprint.
 
 - For everyday grilling that ends in docs only: use `grill-with-ledger`.
 - For non-technical ideas, or glossary/ADR capture without an
-  interview: upstream `grilling` and `domain-modeling` cover those.
+  interview: `grilling` and `domain-modeling` (from mattpocock/skills) cover those.
 - For trivial technical questions with a clear answer.
 - For executing a decision that has already been made.
 - For implementation, debugging, or code review.
