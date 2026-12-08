@@ -8,7 +8,7 @@ transcript:
       all local reference files were loaded per Step 1's eager and lazy
       rules. A missing skill or unreadable reference stopped the
       session and was reported.
-- [ ] **Round discipline**: Were the whole unblocked frontier asked in one round in `grilling`'s round format, with the agent waiting for the answers before the next round?
+- [ ] **Round discipline**: Were the whole unblocked frontier asked in one round in `grilling`'s round format, with question numbers continuous across the whole session (never reset after a frontier or round), and the agent waiting for the answers before the next round?
 - [ ] **Decision Ledger located**: Was the existing Decision Ledger
       located, read end-to-end, and its path confirmed with the user
       before the first question?

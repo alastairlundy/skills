@@ -119,7 +119,9 @@ clear; if ambiguous, ask one clarifying question. The default is
 
 Run the interview per `grilling`: build the design tree, compute the
 frontier, ask the whole frontier in one round in the `❓/➡️` format,
-and wait for the answers. Order concept and terminology branches
+and wait for the answers. Keep a single question counter for the
+entire session: increment it for every question asked and never reset
+it at a new frontier or round. Order concept and terminology branches
 first.
 `domain-modeling` captures glossary terms and ADRs as they resolve;
 `decision-capture` runs the approval turn and appends each record.
@@ -222,8 +224,10 @@ are no longer needed.
       re-classified open, and the user was told which and why.
 - [ ] The goal record was recorded through `decision-capture` with the
       session-intent track in its Constraints.
-- [ ] Rounds followed `grilling`'s format; concept and terminology
-      branches preceded foundation branches.
+- [ ] Rounds followed `grilling`'s format; question numbers were
+      continuous across the whole session (never reset after a
+      frontier or round); concept and terminology branches preceded
+      foundation branches.
 - [ ] Gate B was a blocking turn; implementation-shaped questions with
       no spec and no concept record redirected.
 
