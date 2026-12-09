@@ -44,6 +44,42 @@ In this skill, "you" and "your" inside a backticked template, a fenced
 code block, or a user-facing prompt **always refer to the user**, not
 the LLM. Agent instructions use imperative verbs.
 
+## Convention: gate discipline
+
+A gate fires once. Emit the gate statement - Gate A's locked-item
+summary or Gate B's readiness statement - exactly once, wait for the
+user's reply, and take that reply as the gate's answer. Never re-emit,
+re-derive, or expand a gate statement already given, and never ask for
+the same gate's confirmation twice; refer back to it by name instead
+("Gate A above"). A reply that tells you to proceed to, or continue
+past, a gate you have already opened passes that gate rather than
+reopening it. Only a redirect - the user saying an item is still open -
+reopens a gate, and it may be re-emitted only after that item resolves.
+
+## Convention: routing simple choices through `ask-questions`
+
+During the interview, route a question through the `ask-questions`
+tool only when all of the following hold:
+
+- The answer space is discrete and small: Yes/No, a choice among 2-4
+  named options (A/B/C…), or a single short typed value (e.g. a
+  filename, a number, one identifier).
+- The user can answer without elaboration; no multi-sentence
+  explanation is required.
+- The question is not one of the open-ended design questions that
+  `grilling` asks as a numbered `❓/➡️` frontier round.
+
+When all three hold, invoke `ask-questions` with 2-4 options (mark the
+recommended one `(Recommended)`) and wait for the answer before
+continuing. When any fails, ask in `grilling`'s `❓/➡️` prose format
+instead. Never route questions that require a detailed free-text
+answer through `ask-questions`; use prose for those. Gate
+confirmations (Gate A locked-item determinations, Gate B readiness,
+blueprint filename confirmation, close-out confirmation) and discrete
+foundation choices are the natural candidates; design-tree questions
+that probe rationale are not. Outside the interview, `ask-questions`
+applies unchanged.
+
 ## Workflow
 
 ### Step 1: Read the skills and load the references
@@ -126,7 +162,7 @@ first.
 `domain-modeling` captures glossary terms and ADRs as they resolve;
 `decision-capture` runs the approval turn and appends each record.
 
-### Step 5: Gate B - concept-readiness (anti-skip)
+### Step 5: Gate B - concept-readiness (anti-skip, anti-repeat)
 
 Before opening any foundation branch, confirm concept readiness. The
 concept is ready when either: the concept and terminology branches
@@ -137,11 +173,29 @@ question ("which framework?", "what language?") with no spec and no
 concept record, redirect to the concept track and do not open
 implementation branches.
 
-Gate B is a blocking turn: emit a one-line readiness statement and get
-explicit user confirmation (or a redirect) first. Once readiness is
-confirmed and the session intent is not `concept-only`, proceed
-directly into Step 6 (Foundation) without re-asking whether to
-continue.
+Gate B is a blocking turn, and it fires once:
+
+1. **Emit the readiness statement exactly once.** It is a one-line
+   statement that the concept is ready, naming the evidence (the goal
+   record, the completed concept and terminology branches, or the
+   spec confirmed in Gate A). Never re-emit, re-derive, or expand it:
+   a later message must not repeat it or add record IDs it did not
+   carry, and refers to it as "Gate B above".
+2. **Take the user's next reply as the confirmation.** After the
+   readiness statement, any reply passes the gate unless it says a
+   concept branch is still open. Confirmation vocabulary includes
+   "confirm", "proceed", "continue", "go ahead", and even "proceed to
+   Gate B" - that reply names the gate already opened, so it passes
+   the gate instead of reopening it. Do not require the reply to match
+   a particular word.
+3. **Answer the confirmation in the same turn.** Emit the first
+   foundation round (Step 6) directly beneath it. Do not restate
+   readiness and do not ask again whether to continue.
+
+A redirect keeps the gate open: return to Step 4, resolve the branch
+the user named, and re-emit the readiness statement only after it
+resolves. Once readiness is confirmed and the session intent is not
+`concept-only`, proceed directly into Step 6 (Foundation).
 
 ### Step 6: Foundation Establishment (when the goal implies building)
 
@@ -230,6 +284,11 @@ are no longer needed.
       foundation branches.
 - [ ] Gate B was a blocking turn; implementation-shaped questions with
       no spec and no concept record redirected.
+- [ ] Every gate statement was emitted exactly once: no gate was
+      re-stated, re-derived, or confirmed twice, a reply such as
+      "proceed to Gate B" passed the gate already open instead of
+      reopening it, and the first foundation round followed the
+      confirmation in the same turn.
 
 ### Recording
 - [ ] Every append, correction, and supersede ran through
@@ -249,7 +308,7 @@ are no longer needed.
 
 ### Outputs
 - [ ] The blueprint filename was confirmed before writing.
-- [ ] The Blueprint is grouped by file, with section-level citations,
+- [ ] Simple discrete choices (Yes/No, 2-4 options, single short typed value) were routed through `ask-questions`; questions needing detailed free-text answers stayed in `grilling`'s prose format.- [ ] The Blueprint is grouped by file, with section-level citations,
       `## Deferrals and Defaults` when deferrals exist, and the
       traceability boundary notice in Scope Binding.
 - [ ] Convergence was the 6-check; close-out was offered with the

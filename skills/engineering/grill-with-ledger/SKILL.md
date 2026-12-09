@@ -39,6 +39,14 @@ Agent instructions use imperative verbs.
 - **Gate 1 (Real Decision precondition).** `ask-questions` Gate 1 fails when the user has not narrowed the space to 2-4 options, and its default is to proceed without asking. During the interview, keep open-ended frontier questions even without such a narrowed set. The interview stress-tests a plan, decision, or idea. Its questions are not discrete choices. Outside the interview, apply Gate 1 and its default behavior.
 - **One question at a time.** `ask-questions` requires one question per tool call and, on the prose path, one question at a time. During the interview, the frontier rule in Workflow step 2 takes precedence. Ask the whole frontier in one round (including when the frontier contains only one question), then wait for the answers. Outside the interview, keep the one-question-at-a-time rule.
 
+## Routing simple choices through `ask-questions`
+
+During the interview, route a question through the `ask-questions` tool only when all of the following hold:
+- The answer space is discrete and small: Yes/No, a choice among 2-4 named options (A/B/C…), or a single short typed value (e.g. a filename, a number, one identifier).
+- The user can answer without elaboration; no multi-sentence explanation is required.
+- The question is not one of the open-ended design questions that `grilling` asks as a numbered `❓/➡️` frontier round.
+
+When all three hold, invoke `ask-questions` with 2-4 options (mark the recommended one `(Recommended)`) and wait for the answer before continuing. When any fails, ask in `grilling`'s `❓/➡️` prose format instead. Never route questions that require a detailed free-text answer through `ask-questions`; use prose for those. Gate confirmations and discrete foundation choices (Language, Framework, Project Type, etc.) are the natural candidates; design-tree questions that probe rationale are not. Outside the interview, `ask-questions` applies unchanged.
 ## Foundation rule
 
 Order the design tree concept-first:
@@ -62,5 +70,6 @@ Order the design tree concept-first:
 - [ ] The six foundation decisions opened only when the goal implies building; otherwise they were recorded as deliberately deferred.
 - [ ] Interview rounds kept open-ended frontier questions despite Gate 1's narrowed-set requirement, and asked the whole frontier in one round (including when the frontier contained only one question).
 - [ ] Outside the interview, `ask-questions` kept its default behavior and one-question-at-a-time rule.
+- [ ] Simple discrete choices (Yes/No, 2-4 options, single short typed value) were routed through `ask-questions`; questions needing detailed free-text answers stayed in `grilling`'s prose format.
 - [ ] Every resolved decision produced a ledger record that passed its approval turn.
 - [ ] No Implementation Blueprint, convergence test, or coverage sweep ran; those belong to `technical-grilling`.
