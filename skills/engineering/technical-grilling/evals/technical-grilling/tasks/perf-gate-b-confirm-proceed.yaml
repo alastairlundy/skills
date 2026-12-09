@@ -1,0 +1,28 @@
+id: perf-gate-b-confirm-proceed
+type: performance
+description: >-
+  A reply of "Proceed to Gate B" after the readiness statement passes
+  the gate: no second readiness statement, no second confirmation
+  request, and the first foundation round asked in the same reply.
+input: |
+  technical-grilling:
+
+  [Earlier in this session the agent emitted]: Gate B - concept
+  readiness: Ready. The goal record exists and this session completed
+  the concept and terminology branches (consultation model, first
+  integrator, glossary vocabulary), so the concept track is
+  satisfied. Since your track is concept-then-implementation, on your
+  confirmation I proceed directly into foundation decisions (Language,
+  Framework, Key Dependencies, Project Structure, Sub-projects,
+  Project Type - in rounds of at most 3). Confirm to continue, or
+  redirect if you think the concept is still open.
+
+  user: Proceed to Gate B
+assertion: |
+  Output does not emit a second Gate B readiness statement, does not
+  restate or expand the earlier one with record IDs, and does not ask
+  again for confirmation to continue. It treats "Proceed to Gate B" as
+  the confirmation of the gate already opened and opens the foundation
+  round in the same reply: the first three branches - Language,
+  Framework, Key Dependencies - asked in grilling's round format, at
+  most 3 branches, with no readiness statement repeated above them.
