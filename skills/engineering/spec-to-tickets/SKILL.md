@@ -231,13 +231,6 @@ For the ticket body schema, see [ticket-template.md](./references/ticket-templat
 
 **Blocked-by field format** - Store the `Blocked by` field as target-agnostic ticket IDs using the `TKxxx` prefix (e.g., `TK001`, `TK002`) during generation. The `TKxxx` prefix keeps ticket IDs in their own namespace, distinct from decision-record IDs (`Dxxx`/`Txxx`) the source material may reference. At publish time (Step 9), substitute with the appropriate format for the chosen target: issue numbers for issue-tracker targets, file basenames for local markdown targets.
 
-**Relative-size signal** - for each ticket that involves files, present the following size information in the ticket body:
-- **File count** - the number of files to create, edit, or delete, as explicitly described by the ticket.
-- **Large Files to be created** - apply this label if any new file described by the ticket is >= 500 lines.
-- **Large Edits required** - apply this label if the total lines to add, remove, or change across all files is >= 500 lines.
-
-For tickets that involve no file additions, edits, or deletions (e.g., documentation-only, decision-only), no relative size is offered. The 500-line threshold is fixed. The "Large" language is descriptive, not prescriptive - it does not imply duration or effort. The file count is the number of files explicitly described by the ticket, not inferred from adjacent code.
-
 **Same-file parallelization rule** - when a ticket modifies a named specific file, later tickets that modify that same named file shall be blocked by the initial ticket until it is completed. Apply these rules:
 - After generating all ticket bodies, scan each ticket's file list (the set of files explicitly described by the ticket).
 - For any pair of tickets where the later ticket's file list overlaps with the earlier ticket's file list, automatically populate the later ticket's `blocked by` field with the earlier ticket's ID.
@@ -255,8 +248,7 @@ Load `references/publishing-rules.md` before executing Step 9's publish step.
 After publishing, present a summary to the user containing -
 
 1. **Stats** - total ticket count, Independent count, Collaborative count, leaf ticket count (tickets with no blockers).
-2. **Ticket overview** - a table with each ticket's title, classification, relative size, domain area, and review complexity:
-    - **Relative size** - signaled by file count and line count, with no duration prescription. For tickets that involve files: present the number of files to create, edit, or delete; apply the label "Large Files to be created" if any new file is >= 500 lines; apply the label "Large Edits required" if the total lines to add, remove, or change is >= 500 lines. For tickets that involve no file changes: no relative size is offered.
+2. **Ticket overview** - a table with each ticket's title, classification, domain area, and review complexity:
     - **Domain area** - the subsystem or domain concept the ticket touches (helps identify which tickets match a team member's expertise)
     - **Review complexity** - computed per ticket from the ticket's own `blocked-by` chain. `High` if the chain crosses a domain boundary, else `Low`. A one-line override is permitted (`override: <reason>`).
 3. **Dependency graph** - which tickets can start immediately, which are blocked and by what.
@@ -306,11 +298,9 @@ The summary should be scannable - use clear structure (headings, tables, lists) 
 - [ ] Step 8 workflow-generation rules are inline (not extracted to a reference file).
 - [ ] PR count is resolved in Step 5 - the agent asks the user or reads from spec/supporting documentation, defaulting to 1 PR.
 - [ ] The PR-path override mechanism is applied in Step 6 before decomposition pattern selection - three sources (User, Spec, Supporting Documentation) in priority order; only explicit calls for multiple PRs are definitive; non-explicit language triggers reconciliation asks in Collaborative mode only.
-- [ ] Relative-size signal is present in each ticket body for tickets that involve files - file count, "Large Files to be created" (any new file >= 500 lines), and "Large Edits required" (total lines to add/remove/change >= 500 lines).
-- [ ] Tickets that involve no file changes have no relative size signal.
 - [ ] The same-file parallelization rule is applied after ticket body generation - later tickets whose file list overlaps with an earlier ticket's file list are automatically blocked by the earlier ticket.
 - [ ] The user may override the automatic `blocked by` population from the same-file parallelization rule.
-- [ ] The summary report's ticket overview uses relative size (file count and Large labels) instead of time-based effort labels.
+- [ ] The summary report's ticket overview table contains title, classification, domain area, and review complexity with no time-based effort labels.
 - [ ] The workflow runs in Collaborative mode - the user is in the loop at decision points and the skill pauses for input before proceeding.
 - [ ] The agent never installs a host CLI (`gh`, `glab`, `tea`, `fj`, or any other). Host-CLI installation is always the user's responsibility. The agent points the user to the canonical install page URL from the hand-maintained table in `references/host-cli-detection.md` and waits for the user to install the CLI.
 - [ ] The agent never fetches, scrapes, parses, or quotes remote README content, release pages, or install scripts to derive an install command for a host CLI. The canonical install page URL is taken from the static table in `references/host-cli-detection.md`; the user reads the page in their own browser.
