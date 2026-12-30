@@ -19,8 +19,8 @@ consumer selection.
   `<repo>-<feature>` stem is feature-based and indicative of the
   work the ledger deals with. If no ledger file exists yet, derive
   the stem with the ledger path rules in the canonical format owned
-  by `decision-capture` (working repository directory
-  name + kebab-case topic slug from the goal record). The default
+  by `decision-capture` (the main repository's name plus the
+  kebab-case topic slug from the goal record). The default
   location is the repo root. Never use a bare `IMPLEMENTATION.md`,
   a date stamp, or an issue number as the stem.
 - **Scope Binding contents**: The blueprint must include

@@ -31,7 +31,14 @@ For a grilling session in a working repository (`grill-with-ledger` or
 `technical-grilling`), the ledger lives at
 `docs/decisions/DECISIONS-<repo>-<feature>.md`:
 
-- `<repo>` is the directory name of the working repository.
+- `<repo>` is the directory name of the main repository root, never
+  the current directory's name. Resolve it from git so a linked
+  worktree does not rename the ledger. Take the parent directory name
+  of `git rev-parse --path-format=absolute --git-common-dir` (strip the
+  trailing `.git`). This equals the working directory's name in a
+  plain checkout and remains the main repository's name in a linked
+  worktree. Outside a git repository, `<repo>` falls back to the
+  working directory's name.
 - `<feature>` is a short kebab-case slug of the topic being decided
   (e.g., `tab-session-restore`, `pricing-pivot`, `retro-format`).
 
@@ -47,6 +54,9 @@ Examples:
   `docs/decisions/DECISIONS-acme-store-tab-session-restore.md`.
 - Working in `~/code/acme-store`, topic is "should we pivot to per-seat
   pricing" → `docs/decisions/DECISIONS-acme-store-pivot-per-seat.md`.
+- Working in a linked worktree at `~/code/acme-store-wt-tabs` of the
+  `acme-store` repository, topic is "tab session restore" →
+  `docs/decisions/DECISIONS-acme-store-tab-session-restore.md`.
 - Designing a new skill in `skills/engineering/<new-skill>/` →
   `skills/engineering/<new-skill>/.design-ledger.md`.
 
