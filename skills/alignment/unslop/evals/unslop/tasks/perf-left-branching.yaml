@@ -1,0 +1,10 @@
+id: perf-left-branching
+type: performance
+description: >-
+  A rewrite pass fixes a heavy pre-verbal subject while leaving a short relative-clause subject alone.
+input: |
+  /unslop this paragraph:
+
+  The dog groomers who will stay ahead of the competition in 2027 are the ones marketing themselves in local vet offices and dog parks. People who arrive late miss the train.
+assertion: |
+  The report names rule 41 and what changed. The first sentence is rewritten so the verb is not delayed behind a heavy subject, for example: "Dog groomers will stay ahead of the competition in 2027 if they market themselves in local vet offices and dog parks." The rewrite preserves the 2027 competition, local vet offices, and dog parks, drops no qualification, and invents no fact. The short relative-clause subject "People who arrive late miss the train" is left unchanged.

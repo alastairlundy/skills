@@ -109,6 +109,7 @@ After editing, report one line per rule that matched: the rule number, or the ru
 38. **Prefer the plain word.** "utilize" and "leverage" become "use", "facilitate" becomes "help", "numerous" becomes "many", "in the event that" becomes "if". The fancier synonym is rarely clearer.
 39. **Mannered prose.** Metaphor or flourish where a literal phrase exists: aphorisms ("wire it or delete it"), rhetorical fragments for effect, personified code ("the plan holds it"), figurative verbs ("rides along", "stands on"), stock framing phrases. "A dial worth turning" becomes "a parameter worth varying". Say what you mean. Rule 29 covers the metaphor nouns.
 40. **Over-compression.** Dropped articles, verbless fragments, symbol-speak, and abbreviations that make the reader decode instead of read. "Parser rejects bad date -> exit 2, no write" becomes "The parser rejects a bad date, exits with code 2, and writes nothing." Write whole sentences with their articles and verbs, and spell out arrows and abbreviations.
+41. **Heavy pre-verbal subjects (left-branching syntax).** Do not delay the verb behind a long who/that/which clause or stacked modifiers. Lead with the actor and the action, then put the qualification after the verb or in the next sentence. A common shape is "The X who/that ... are/is the ones who/that ...": "The dog groomers who will stay ahead of the competition in 2027 are the ones marketing themselves in local vet offices and dog parks" becomes "Dog groomers will stay ahead of the competition in 2027 if they market themselves in local vet offices and dog parks." Keep short subjects ("People who arrive late miss the train") and definitional or technical subjects. Preserve every qualification; do not drop clauses to make the sentence shorter.
 
 ## Validation
 
@@ -119,6 +120,7 @@ After editing, report one line per rule that matched: the rule number, or the ru
 - [ ] The report lists every matched rule with a change or an explicit untouched note; a pass with no matches is reported as empty rather than skipped silently.
 - [ ] Content tells (rules 3–7) were checked: puffery/significance inflation, vague attributions, vague connection/association, and over-notability/source-identification padding removed or tightened without adding facts.
 - [ ] Language/style tells (rules 8–21, 34) were checked including negative parallelisms, promotional “is/stands as/represents” filler, and template placeholders removed per rule 25.
+- [ ] Heavy pre-verbal subjects (rule 41) were rewritten only when a long relative clause or stacked modifiers delayed the verb; short and definitional subjects survived, and no qualifications were dropped.
 - [ ] Communication artifacts (rules 22–25) removed: assistant/collaborative phrasing, sycophancy, assistant-style source/cutoff disclaimers, and leftover placeholders unless the file convention requires them.
 - [ ] Sparing-list words (bare, so, leg) were rewritten only when repeated in one passage or used in their named misuse; single correct uses survive.
 - [ ] Idioms were replaced with the literal phrase only when niche, difficult to parse, or overused; common idioms survive.
